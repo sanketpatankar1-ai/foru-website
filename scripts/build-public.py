@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from foru_site.assets import references
 from foru_site.hosting import write_host_files
-from foru_site.seo import clean_links, update_head, validate_origin, write_crawl_files
+from foru_site.seo import clean_links, update_head, validate_origin, write_crawl_files, write_llms_file
 from foru_site.templates import read_page
 from foru_site.content import enhance_content
 
@@ -85,6 +85,8 @@ def build(production=False, site_url=None, output=None):
         # A genuine missing-page response; no SPA rewrite masks broken URLs.
         (staging / '404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | FORU</title><link rel="stylesheet" href="/assets/foru/css/foru-foundation.css"></head><body><main style="max-width:720px;margin:12vh auto;padding:24px"><a href="/" aria-label="FORU Home"><img src="/assets/foru/images/foru-logo-2026.webp" width="150" height="50" alt="FORU"></a><h1 style="margin-top:48px">This page could not be found.</h1><p>Please check the address or return to FORU.</p><a href="/">Back to home →</a></main></body></html>''')
         write_crawl_files(staging, settings['pages'], production, origin)
+        if production:
+            write_llms_file(staging, settings['pages'], origin)
         write_host_files(staging, settings, production)
         used = set(references(staging, config['pages'] + ['404.html'], settings['dynamic_assets'])) | bundled_styles
         asset_root = (staging / config['asset_directory']).resolve()

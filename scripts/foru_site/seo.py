@@ -74,6 +74,19 @@ def update_head(doc, page, settings, production, origin):
             service_id = url + '#service'
             webpage['mainEntity'] = {'@id': service_id}
             nodes.append({'@type': 'Service', '@id': service_id, 'name': doc.h1.get_text(' ', strip=True), 'description': meta['description'], 'url': url, 'provider': {'@id': org['@id']}})
+        if updated := meta.get('content_updated'):
+            webpage['dateModified'] = updated
+        faqs = []
+        for item in doc.select('.foru-service-faq > details'):
+            question = item.select_one('summary')
+            answer = item.select_one('div')
+            if question and answer:
+                faqs.append({'@type': 'Question', 'name': question.get_text(' ', strip=True),
+                             'acceptedAnswer': {'@type': 'Answer', 'text': answer.get_text(' ', strip=True)}})
+        if faqs:
+            faq_id = url + '#service-faq-title'
+            webpage['hasPart'] = {'@id': faq_id}
+            nodes.append({'@type': 'FAQPage', '@id': faq_id, 'mainEntity': faqs})
         if page == 'about-us/index.html':
             # Identity and roles come from the visible founder cards, never inferred credentials.
             founders = []
@@ -122,3 +135,16 @@ def write_crawl_files(root, pages, production, origin):
     else:
         robots = 'User-agent: *\nDisallow: /\n'
     (root / 'robots.txt').write_text(robots)
+
+
+def write_llms_file(root, pages, origin):
+    lines = ['# FORU', '', '> FORU offers website development, custom software, and business automation.', '',
+             '## Company and project inquiries', '']
+    for page in ('index.html', 'about-us/index.html', 'contact-us/index.html', 'our-work/index.html', 'industries/index.html'):
+        data = pages[page]
+        lines.append(f"- [{data['title']}]({origin + route(page)}): {data['description']}")
+    lines += ['', '## Services', '']
+    for page, data in pages.items():
+        if page.startswith('services/') and data['indexable']:
+            lines.append(f"- [{data['title']}]({origin + route(page)}): {data['description']}")
+    (root / 'llms.txt').write_text('\n'.join(lines) + '\n')

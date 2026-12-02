@@ -24,6 +24,28 @@ class ContentMetadataChecks(unittest.TestCase):
         update_head(doc, page, self.settings, production, self.settings['production_origin'] if production else None)
         return doc
 
+    def test_service_answers_match_visible_content_and_metadata(self):
+        for page in self.settings['pages']:
+            if not page.startswith('services/'):
+                continue
+            with self.subTest(page=page):
+                doc = self.document(page)
+                heading = doc.select_one('.foru-reference-overview h2')
+                self.assertTrue(heading.get_text(strip=True).endswith('?'))
+                words = heading.find_next_sibling('p').get_text(' ', strip=True).split()
+                self.assertTrue(40 <= len(words) <= 60)
+                graph = json.loads(doc.select_one('script[type="application/ld+json"]').string)['@graph']
+                faq = next(node for node in graph if node['@type'] == 'FAQPage')
+                questions = [
+                    (detail.summary.get_text(' ', strip=True), detail.div.get_text(' ', strip=True))
+                    for detail in doc.select('.foru-service-faq > details')
+                ]
+                self.assertEqual(
+                    [(q['name'], q['acceptedAnswer']['text']) for q in faq['mainEntity']], questions
+                )
+                webpage = next(node for node in graph if node['@type'] == 'WebPage')
+                self.assertEqual(webpage['dateModified'], doc.select_one('main time')['datetime'])
+
     def test_homepage_keeps_visible_faq_without_retired_search_markup(self):
         doc = self.document('index.html')
         graph = json.loads(doc.select_one('script[type="application/ld+json"]').string)['@graph']
