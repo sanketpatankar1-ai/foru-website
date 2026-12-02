@@ -10,8 +10,9 @@
     },
     "about-us/index.html": {
       "title": "About FORU | Software Development & Digital Transformation",
-      "description": "Learn about FORU, our mission to help businesses build smarter software, automate operations, and grow digitally.",
-      "indexable": true
+      "description": "Meet the FORU co-founders and learn how the team plans business websites, custom ERP and CRM software, and AI automation projects.",
+      "indexable": true,
+      "content_updated": "2026-12-02"
     },
     "contact-us/index.html": {
       "title": "Contact Us & Free Consultation | FORU",
