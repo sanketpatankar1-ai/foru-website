@@ -1,4 +1,5 @@
 """Build-time SEO; never guesses a domain or invents business facts."""
+from datetime import date
 import json
 import posixpath
 import re
@@ -112,6 +113,10 @@ def write_crawl_files(root, pages, production, origin):
             if data['indexable']:
                 node = ET.SubElement(tree, 'url')
                 ET.SubElement(node, 'loc').text = origin + route(page)
+                if updated := data.get('content_updated'):
+                    if date.fromisoformat(updated).isoformat() != updated:
+                        raise ValueError(f'{page}: content_updated must use YYYY-MM-DD')
+                    ET.SubElement(node, 'lastmod').text = updated
         (root / 'sitemap.xml').write_bytes(ET.tostring(tree, encoding='utf-8', xml_declaration=True))
         robots = 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n'
     else:

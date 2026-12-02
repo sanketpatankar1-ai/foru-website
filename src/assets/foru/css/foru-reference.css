@@ -82,6 +82,7 @@
 .foru-reference .foru-service-notes .foru-detail>div{padding:0 0 18px}
 .foru-reference[data-reference=editorial] .foru-card:nth-child(3n+2){background:#edf4e4}
 .foru-reference[data-reference=editorial] .foru-card h3{color:#173c24;font-weight:500;font-size:22px}
+.foru-reference[data-reference=editorial] .foru-card-heading{color:#173c24;font-weight:500;font-size:22px;margin-bottom:10px}
 .foru-reference .foru-form{background:linear-gradient(145deg,#f8fff1,#fff 60%);border-color:#d7e4cc;box-shadow:0 20px 44px -16px #2c60251a}
 .foru-reference .foru-form-field :is(input,select,textarea):focus{border-color:#00773f;box-shadow:0 0 0 3px #00773f1c}
 .foru-reference .foru-form-status--info{background:#edf6df;border-color:#c6dcb7;color:#25492d}

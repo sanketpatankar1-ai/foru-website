@@ -30,12 +30,16 @@ def audit(root):
         descs = d.select('meta[name="description"]')
         description = descs[0].get('content', '') if len(descs) == 1 else ''
         require(len(d.select('head > title')) == 1 and bool(title), f'{page}: missing/duplicate title')
-        require(bool(description), f'{page}: missing/duplicate description')
+        require(bool(description) and len(description) <= 155, f'{page}: expected one description up to 155 characters')
+        require(len(title) <= 60, f'{page}: title exceeds 60 characters')
         for value, seen, name in [(title, titles, 'title'), (description, descriptions, 'description')]:
             require(value not in seen, f'{page}: duplicate {name} with {seen.get(value)}'); seen[value] = page
         canonical = d.select('link[rel="canonical"]')
         require(len(canonical) == 1 and canonical[0].get('href') == url, f'{page}: incorrect canonical')
         require(len(d.select('h1')) == 1, f'{page}: expected one H1')
+        heading_levels = [int(h.name[1]) for h in d.select('main :is(h1,h2,h3,h4,h5,h6)')]
+        require(all(next_level <= level + 1 for level, next_level in zip(heading_levels, heading_levels[1:])),
+                f'{page}: heading hierarchy skips a level')
         require(bool(d.select_one('meta[name="viewport"]')), f'{page}: missing viewport')
         robots = d.select('meta[name="robots"]')
         directive = robots[0].get('content', '').lower() if len(robots) == 1 else ''
@@ -102,6 +106,12 @@ def audit(root):
         sitemap = ET.parse(root / 'sitemap.xml')
         urls = [n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         expected = {ORIGIN+route(p) for p,m in settings['pages'].items() if m['indexable']}
+        ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        actual_dates = {entry.findtext('sm:loc', namespaces=ns): entry.findtext('sm:lastmod', namespaces=ns)
+                        for entry in sitemap.findall('sm:url', ns)}
+        expected_dates = {ORIGIN + route(p): m.get('content_updated')
+                          for p, m in settings['pages'].items() if m['indexable']}
+        require(actual_dates == expected_dates, 'Sitemap dates differ from content update records')
         require(len(urls) == len(set(urls)) and set(urls) == expected, 'Sitemap differs from canonical indexable inventory')
     except (OSError, ET.ParseError) as e: errors.append(f'Sitemap: {e}')
     robots = (root/'robots.txt').read_text() if (root/'robots.txt').exists() else ''
