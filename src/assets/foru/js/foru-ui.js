@@ -6,6 +6,19 @@
 (function () {
   "use strict";
 
+  function emitAnalyticsEvent(name) {
+    window.dispatchEvent(new CustomEvent("foru:analytics", { detail: { event: name } }));
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (link?.protocol === "tel:") {
+      emitAnalyticsEvent("foru_phone_click");
+    } else if (link?.hasAttribute("data-foru-directions")) {
+      emitAnalyticsEvent("foru_directions_click");
+    }
+  });
+
   // 1. Desktop Mega-Menus & Keyboard Accessibility
   function initDropdowns() {
     const dropdowns = document.querySelectorAll(".navbar_dropdown");
@@ -197,6 +210,7 @@
           lastPayloadHash = payloadHash;
           showStatus("info", "Your inquiry was accepted for processing. This does not confirm email delivery.");
           form.reset();
+          emitAnalyticsEvent("foru_inquiry_accepted");
         }
       } catch (err) {
         showStatus("error", `Unable to submit inquiry right now: ${err.message}`);
