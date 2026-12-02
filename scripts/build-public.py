@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 from foru_site.assets import references
@@ -16,6 +17,23 @@ from foru_site.templates import read_page
 from foru_site.content import enhance_content
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def bundle_home_styles(doc, staging):
+    """Keep the original cascade and relative asset URLs in one request."""
+    css_dir = staging / 'assets/foru/css'
+    styles = doc.head.select('link[rel="stylesheet"]')
+    inputs = [staging / urlsplit(link['href']).path for link in styles]
+    if any(path.parent != css_dir or not path.is_file() for path in inputs):
+        raise ValueError('Homepage stylesheet bundle requires local files in assets/foru/css.')
+    contents = '\n'.join(path.read_text() for path in inputs).encode()
+    version = hashlib.sha256(contents).hexdigest()[:12]
+    bundle = css_dir / f'foru-home-bundle.{version}.css'
+    bundle.write_bytes(contents)
+    styles[0]['href'] = bundle.relative_to(staging).as_posix()
+    for link in styles[1:]:
+        link.decompose()
+    return set(inputs)
 
 
 def build(production=False, site_url=None, output=None):
@@ -34,6 +52,7 @@ def build(production=False, site_url=None, output=None):
         staging = Path(temporary) / 'site'
         staging.mkdir()
         shutil.copytree(source / config['asset_directory'], staging / config['asset_directory'])
+        bundled_styles = set()
         for page in config['pages']:
             doc = BeautifulSoup(read_page(source, page), 'html.parser')
             enhance_content(doc, page, settings)
@@ -50,11 +69,12 @@ def build(production=False, site_url=None, output=None):
             # Cache version changes follow file content, not manual query-string numbers.
             for el in doc.select('script[src],link[rel="stylesheet"]'):
                 attr = 'src' if el.name == 'script' else 'href'
-                from urllib.parse import urlsplit
                 relative = urlsplit(el[attr]).path
                 asset = (source / page).parent / relative
                 if asset.is_file():
                     el[attr] = relative + '?v=' + hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
+            if page == 'index.html':
+                bundled_styles = bundle_home_styles(doc, staging)
             target = staging / page
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(str(doc))
@@ -66,7 +86,7 @@ def build(production=False, site_url=None, output=None):
         (staging / '404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | FORU</title><link rel="stylesheet" href="/assets/foru/css/foru-foundation.css"></head><body><main style="max-width:720px;margin:12vh auto;padding:24px"><a href="/" aria-label="FORU Home"><img src="/assets/foru/images/foru-logo-2026.webp" width="150" height="50" alt="FORU"></a><h1 style="margin-top:48px">This page could not be found.</h1><p>Please check the address or return to FORU.</p><a href="/">Back to home →</a></main></body></html>''')
         write_crawl_files(staging, settings['pages'], production, origin)
         write_host_files(staging, settings, production)
-        used = references(staging, config['pages'] + ['404.html'], settings['dynamic_assets'])
+        used = set(references(staging, config['pages'] + ['404.html'], settings['dynamic_assets'])) | bundled_styles
         asset_root = (staging / config['asset_directory']).resolve()
         unused = sorted(str(p.relative_to(staging)) for p in asset_root.rglob('*') if p.is_file() and p.resolve() not in used and p.name != 'OFL.txt')
         # Only previously audited obsolete assets are removed from source, never tree-shaken by guessing JS.

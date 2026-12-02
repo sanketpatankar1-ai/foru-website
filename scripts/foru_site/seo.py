@@ -47,7 +47,10 @@ def update_head(doc, page, settings, production, origin):
         tag('meta', {'name': 'twitter:' + key, 'content': value})
     tag('link', {'rel': 'apple-touch-icon', 'sizes': '180x180', 'href': prefix + 'assets/foru/images/foru-mark-2026-180.png'})
     tag('link', {'rel': 'manifest', 'href': prefix + 'site.webmanifest'})
-    tag('link', {'rel': 'preload', 'as': 'font', 'type': 'font/woff2', 'crossorigin': 'anonymous', 'href': prefix + 'assets/foru/fonts/dm-sans-latin.woff2'})
+    font_preload = tag('link', {'rel': 'preload', 'as': 'font', 'type': 'font/woff2', 'crossorigin': 'anonymous', 'href': prefix + 'assets/foru/fonts/dm-sans-latin.woff2'})
+    first_stylesheet = head.select_one('link[rel=stylesheet]')
+    if first_stylesheet:
+        first_stylesheet.insert_before(font_preload)
     if origin:
         url = origin + route(page)
         tag('link', {'rel': 'canonical', 'href': url})
