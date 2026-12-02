@@ -1,0 +1,18 @@
+/* Homepage-only decorative characters. Central layout and device demos are untouched. */
+.section_home-hero .foru-characters { position:absolute; inset:0; pointer-events:none; z-index:2; overflow:clip; }
+.section_home-hero .foru-character { position:absolute; top:140px; width:clamp(160px,19vw,285px); margin:0; }
+.section_home-hero .foru-character--builder { left:clamp(8px,2vw,60px); }
+.section_home-hero .foru-character--innovator { right:clamp(18px,4vw,100px); width:clamp(135px,12vw,175px); }
+.section_home-hero .foru-character img { display:block; width:100%; height:auto; opacity:1; }
+.section_home-hero .foru-character-symbol { position:absolute; display:grid; place-items:center; min-width:35px; height:35px; padding:0 9px; border:1px solid #d9e8dc; border-radius:10px; background:#f7fbf4; color:#124d36; font:600 14px/1 monospace; box-shadow:0 5px 18px #123f2510; }
+.section_home-hero .foru-character-symbol:nth-of-type(1) { top:5%; right:-18px; }
+.section_home-hero .foru-character-symbol:nth-of-type(2) { top:33%; left:-12px; }
+.section_home-hero .foru-character-symbol:nth-of-type(3) { top:65%; right:0; }
+.section_home-hero .foru-character-path { position:absolute; top:25%; left:0; width:100%; height:80%; overflow:visible; opacity:0; }
+.section_home-hero .foru-character-path path { fill:none; stroke:#9bcc85; stroke-width:1.4; stroke-dasharray:4 8; }
+.section_home-hero .foru-character-path circle { fill:#1c6848; }
+.section_home-hero .foru-hero-context { display:none!important; }
+@media (min-width:1600px) { .section_home-hero .foru-character { top:145px; left:calc((100vw - 1520px)/2); width:300px; } .section_home-hero .foru-character--innovator { left:auto; right:calc((100vw - 1520px)/2 + 20px); width:185px; } }
+@media (min-width:1024px) and (max-width:1250px) { .section_home-hero .foru-character { width:110px; top:80px; left:8px; } .section_home-hero .foru-character--innovator { left:auto; right:18px; width:78px; } .section_home-hero .foru-character-symbol { font-size:11px; min-width:26px; height:26px; } }
+@media (max-width:1023px) { .section_home-hero .foru-characters { display:none; } }
+@media (prefers-reduced-motion:reduce) { .section_home-hero .foru-character-path { display:none; } }

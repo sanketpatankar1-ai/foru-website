@@ -1,0 +1,90 @@
+/* Original FORU interface artwork. All figures are illustrative, never live claims. */
+.foru-art { position:relative; width:100%; border-radius:18px; isolation:isolate; margin:8px 0 0; }
+.foru-art-label { display:block; font-size:.65rem; line-height:1.5; color:#405B78; letter-spacing:.04em; text-transform:uppercase; padding:0 4px 6px; }
+.foru-art svg { display:block; width:100%; height:auto; overflow:visible; }
+.foru-art text, .foru-stage-art text { font-family:inherit; }
+.foru-art .art-layer, .foru-stage-art .art-layer { transform-box:fill-box; transform-origin:center; }
+.foru-art .art-main { transform:rotate(-2deg); }
+.foru-art .art-device { transform:rotate(4deg); }
+.art-bar { transform-box:fill-box; transform-origin:bottom; }
+.foru-art .art-float, .foru-art .art-status, .foru-art .art-wire { animation-play-state:paused; }
+.foru-art.is-visible .art-float { animation:foruInterfaceFloat 5s ease-in-out infinite alternate; }
+.foru-art.is-visible .art-status { animation:foruStatus 2.3s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.foru-art.is-visible .art-wire { stroke-dasharray:7 8; animation:foruDataFlow 2s linear infinite; }
+.foru-art .art-chart-line { stroke-dasharray:500; stroke-dashoffset:0; }
+.foru-stage-art { display:block; width:100%; height:auto; max-height:270px; margin:8px 0; overflow:visible; }
+.foru-story-visual { padding:24px; }
+.foru-story-frame h3 { font-size:1.45rem; margin:10px 0; }
+.foru-story-frame .foru-flow { margin:14px 0; }
+.foru-story.is-in-view .foru-story-frame:not([hidden]) .art-layer { animation:foruStageLayer .55s both ease-out; }
+.foru-story.is-in-view .foru-story-frame:not([hidden]) .art-layer:nth-child(2n) { animation-delay:.08s; }
+.foru-story.is-in-view .foru-story-frame:not([hidden]) .art-bar { animation:foruBarGrow .7s both cubic-bezier(.2,.8,.2,1); }
+.foru-story.is-in-view .foru-story-frame:not([hidden]) .art-wire { stroke-dasharray:8 8; animation:foruDataFlow 1.6s linear infinite; }
+.foru-story.is-in-view .foru-story-frame:not([hidden]) .art-check { stroke-dasharray:60; animation:foruCheck .65s both ease-out; }
+.foru-story.is-in-view .foru-story-frame:not([hidden]) .art-status { animation:foruStatus 2s ease-in-out infinite; }
+.foru-pipeline { display:block; width:100%; height:auto; overflow:visible; }
+.section_home-hero { padding-top:70px !important; }
+.home-hero_heading { font-size:clamp(2.4rem,4.4vw,4rem); line-height:1.13; }
+.foru-hero-visual { margin-top:-10px !important; }
+.section_platform, .section_collect { background-image:radial-gradient(ellipse at 0% 40%,rgba(205,224,250,.18),transparent 50%),radial-gradient(ellipse at 100% 80%,rgba(190,242,100,.1),transparent 50%); }
+.foru-story-step { transition:border-color .25s,background-color .25s; }
+.foru-story-step.is-active { background:linear-gradient(90deg,rgba(0,82,204,.04),transparent); }
+.foru-story-visual { transition:border-color .3s; }
+#process .foru-card { position:relative; }
+#process .foru-card::before { content:''; position:absolute; top:0; left:18px; right:18px; height:2px; background:#0052CC; transform:scaleX(0); transform-origin:left; transition:transform .6s; }
+#process .foru-card.is-visible::before { transform:scaleX(1); }
+.foru-tech-diagram [data-tech-layer].is-active { filter:drop-shadow(0 3px 10px #A3E63518); }
+@keyframes foruInterfaceFloat { from { transform:translateY(0); } to { transform:translateY(-7px); } }
+@keyframes foruDataFlow { to { stroke-dashoffset:-30; } }
+@keyframes foruStatus { 50% { opacity:.45; } }
+@keyframes foruStageLayer { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes foruBarGrow { from { transform:scaleY(.08); } to { transform:scaleY(1); } }
+@keyframes foruCheck { from { stroke-dashoffset:60; } to { stroke-dashoffset:0; } }
+@media(min-width:992px) { .collect_item .foru-art { min-height:190px; } }
+@media(max-width:767px) {
+ .section_home-hero { padding-top:46px !important; }
+ .foru-eyebrow { font-size:.72rem; padding:6px 10px; }
+ .home-hero_heading { font-size:clamp(2rem,7.5vw,2.65rem); }
+ .foru-hero-desc { font-size:1rem; }
+ .platform_fees_container { padding:20px !important; gap:10px !important; }
+ .platform_fees_container > div:last-child { width:40px !important; height:40px !important; border-radius:12px !important; }
+ .platform_fees_container > div:first-child > div:first-child { font-size:1.05rem !important; }
+ .s-nav_sticky { bottom:10px !important; margin:0 8px 16px !important; }
+ .s-nav_component { flex-wrap:nowrap !important; gap:0 !important; padding:5px !important; border-radius:999px !important; max-width:100%; }
+ .s-nav_link { padding:8px 9px; font-size:.69rem; white-space:nowrap; }
+ .foru-story-visual { top:72px; padding:14px; }
+ .foru-stage-art { max-height:125px; margin:0; }
+ .foru-story-frame .foru-visual-caption { font-size:.65rem; margin-bottom:5px; }
+ .foru-story-visual .foru-mockup-label { font-size:.55rem; margin-bottom:4px; }
+ .foru-story-visual .foru-flow { display:none; }
+ .foru-story-frame > p:last-of-type { display:none; } /* Same guidance remains in adjacent stage copy. */
+ .foru-story-step { scroll-margin-top:360px; }
+ .collect_item { padding:24px !important; }
+ .foru-art { margin:4px -5px 0; width:calc(100% + 10px); }
+}
+@media(max-width:359px) {
+ .s-nav_link { padding:8px 7px; font-size:.62rem; }
+ .foru-story-visual { padding:12px; }
+ .foru-stage-art { max-height:100px; }
+ .foru-story-visual > a { font-size:.68rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .foru-art *, .foru-stage-art *, .foru-story-frame { animation:none !important; transition:none !important; }
+}
+/* The inherited Webflow section clipped its sticky descendant's scroll context. */
+#automation { overflow:visible; }
+.foru-story { padding-bottom:var(--story-tail,0px); }
+@media(min-width:768px) and (max-height:800px) {
+ .foru-stage-art { max-height:180px; }
+ .foru-story-visual { top:90px; padding:20px; }
+ .foru-story-frame .foru-flow li { padding:7px; }
+ .foru-story-visual .foru-flow { margin:10px 0; }
+ .foru-story-visual p { margin:8px 0; font-size:.9rem; }
+}
+/* Extend the actual grid track, not its outer padding, for sticky release. */
+.foru-story { padding-bottom:0; }
+.foru-story-steps { padding-bottom:var(--story-tail,0px); }
+[data-foru-ind-panel] .foru-art { max-width:480px; margin:0 auto; }
+#growth .foru-art-label { color:#B9D7C5; }
+#growth .foru-art svg { max-height:260px; }
+.section_testimonials2 .foru-art-label { font-size:.6rem; }

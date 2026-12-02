@@ -1,0 +1,94 @@
+/* Isolated product demonstrations: never style the surrounding website. */
+.foru-demo-ui,.foru-demo-ui * {box-sizing:border-box;}
+.foru-demo-ui {font-family:Inter,Arial,sans-serif;color:#183e2b;background:#f5f7f1;font-size:16px;line-height:1.4;width:100%;height:100%;text-align:left;overflow:hidden;display:flex;flex-direction:column;}
+.foru-demo-ui button,.foru-demo-ui input,.foru-demo-ui select {font:inherit;color:inherit;}
+.foru-demo-ui button {cursor:pointer;border:1px solid #d6e1d2;background:#fff;border-radius:6px;padding:8px 12px;min-height:36px;line-height:1.25;}
+.foru-demo-ui button:hover {background:#edf5e7;}
+.foru-demo-ui button:disabled {cursor:default;opacity:.55;}
+.foru-demo-ui button:focus-visible,.foru-demo-ui input:focus-visible,.foru-demo-ui select:focus-visible {outline:3px solid #2778c4;outline-offset:1px;}
+.foru-demo-ui input,.foru-demo-ui select {min-width:0;border:1px solid #d6e1d2;border-radius:5px;padding:7px;background:#fff;min-height:36px;}
+.foru-demo-start-wrap {background:transparent;justify-content:flex-end;align-items:flex-end;padding:8px;pointer-events:none;}
+.foru-demo-start-wrap .foru-demo-start {pointer-events:auto;background:#fff;color:#004325;font-size:18px;border:1px solid #a9c69c;padding:7px 13px;min-height:38px;box-shadow:0 2px 6px #123d2a18;}
+.foru-demo-top {display:flex;gap:8px;align-items:center;padding:8px 12px;background:#e8eedc;min-height:43px;flex-shrink:0;font-size:13px;}
+.foru-demo-top strong {margin-right:auto;}
+.foru-demo-top button {padding:4px 8px;min-height:28px;font-size:12px;}
+.foru-demo-shell {display:flex;flex:1;min-height:0;}
+.foru-demo-nav {display:flex;flex-direction:column;gap:8px;width:108px;padding:14px 8px;background:#004325;color:white;flex-shrink:0;}
+.foru-demo-nav>b {font-size:21px;margin:0 5px 9px;}
+.foru-demo-nav button {color:#e9f3e5;border-color:transparent;background:transparent;padding:8px 5px;text-align:left;font-size:13px;}
+.foru-demo-nav button[aria-pressed=true] {background:#326548;}
+.foru-demo-body {flex:1;min-width:0;overflow:auto;padding:16px;overscroll-behavior-y:auto;}
+.foru-demo-body h2 {font:650 23px/1.2 Inter,Arial,sans-serif;margin:0 0 7px;letter-spacing:-.5px;}
+.foru-demo-body p {font-size:13px;margin:5px 0 12px;color:#627362;}
+.foru-demo-toolbar {display:flex;gap:7px;align-items:center;margin:12px 0;flex-wrap:wrap;}
+.foru-demo-toolbar input {flex:1;width:110px;}
+.foru-demo-toolbar button,.foru-demo-toolbar select {font-size:12px;}
+.foru-demo-stats {display:flex;gap:9px;margin:12px 0;}
+.foru-demo-stats>div {flex:1;background:white;padding:10px;border-radius:7px;font-size:11px;}
+.foru-demo-stats b {display:block;font-size:25px;margin-top:3px;}
+.foru-demo-ui table {width:100%;border-collapse:collapse;background:white;font-size:12px;}
+.foru-demo-ui th,.foru-demo-ui td {text-align:left;padding:8px 6px;border-bottom:1px solid #e7ece3;}
+.foru-demo-ui th button {border:0;background:none!important;padding:0;min-height:24px;font-size:12px;font-weight:600;}
+.foru-demo-ui td button {padding:4px 6px;font-size:11px;min-height:28px;}
+.foru-demo-pill {display:inline-block;background:#e4f0d9;color:#28613c;font-size:11px;padding:4px 7px;border-radius:5px;}
+.foru-demo-live {font-size:12px;padding:5px 12px;background:#edf3e6;min-height:27px;color:#416346;flex-shrink:0;}
+.foru-demo-form {display:flex;flex-direction:column;gap:10px;margin:12px 0;}
+.foru-demo-form label {display:flex;flex-direction:column;gap:3px;font-size:12px;}
+.foru-demo-actions {display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.foru-demo-primary {background:#004325!important;color:white!important;border-color:#004325!important;}
+.foru-demo-chart {height:120px;display:flex;align-items:end;gap:12px;padding:10px;background:#fff;border-radius:8px;}
+.foru-demo-chart button {flex:1;border:0;min-height:18px;background:#a4c981;border-radius:4px 4px 0 0;padding:0;transition:height .3s ease;}
+.foru-demo-chart button:nth-child(2n) {background:#326548;}
+.foru-demo-card {background:white;border:1px solid #e1e8dc;padding:12px;border-radius:8px;margin:10px 0;}
+.foru-demo-card h3 {font-size:16px;margin:0 0 5px;}
+.foru-demo-flow {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;}
+.foru-demo-flow span {padding:12px;border:1px solid #dbe5d5;border-radius:7px;background:white;font-size:13px;}
+.foru-demo-flow span[data-active] {background:#004325;color:white;}
+.foru-demo-flow span[data-complete] {background:#dbedc6;}
+.foru-demo-mobile .foru-demo-top {font-size:13px;gap:4px;padding:9px 8px;flex-wrap:wrap;}
+.foru-demo-mobile .foru-demo-top strong {flex-basis:100%;}
+.foru-demo-mobile .foru-demo-body {padding:15px 12px;}
+.foru-demo-mobile .foru-demo-body h2 {font-size:25px;}
+.foru-demo-mobile .foru-demo-body p {font-size:15px;}
+.foru-demo-mobile .foru-demo-toolbar {flex-direction:column;align-items:stretch;}
+.foru-demo-mobile .foru-demo-toolbar input {width:100%;}
+.foru-demo-mobile .foru-demo-nav {order:2;flex-direction:row;width:auto;background:#edf3e6;color:#204a33;padding:7px;gap:4px;}
+.foru-demo-mobile .foru-demo-nav>b {display:none;}
+.foru-demo-mobile .foru-demo-nav button {color:#204a33;flex:1;text-align:center;font-size:12px;padding:8px 3px;min-height:44px;}
+.foru-demo-mobile .foru-demo-nav button[aria-pressed=true] {background:#d9e9cb;}
+.foru-demo-mobile .foru-demo-shell {flex-direction:column-reverse;}
+.foru-demo-mobile button,.foru-demo-mobile input,.foru-demo-mobile select {min-height:44px;}
+.foru-demo-mobile .foru-demo-stats {flex-wrap:wrap;}
+.foru-demo-mobile table {font-size:13px;}
+.foru-demo-dialog {border:1px solid #d6dfd1;border-radius:15px;padding:0;background:#f5f7f1;width:min(94vw,850px);max-width:94vw;max-height:90vh;box-shadow:0 25px 80px #07190f40;}
+.foru-demo-dialog::backdrop {background:#0b1c16a3;}
+.foru-demo-dialog>.foru-demo-ui {height:min(610px,85vh);}
+.foru-demo-dialog:has(.foru-demo-mobile) {width:min(94vw,390px);}
+.foru-demo-dialog .foru-demo-ui button,.foru-demo-dialog .foru-demo-ui input,.foru-demo-dialog .foru-demo-ui select {min-height:44px;}
+.section_home-hero {position:relative;}
+.section_home-hero .foru-hero-context {position:absolute;inset:0;pointer-events:none;display:none;z-index:2;}
+.section_home-hero .foru-context-stack {position:absolute;width:133px;top:135px;display:flex;flex-direction:column;gap:55px;}
+.section_home-hero .foru-context-stack:first-child {left:clamp(22px,5vw,100px);}
+.section_home-hero .foru-context-stack:last-child {right:clamp(22px,5vw,100px);top:175px;}
+.section_home-hero .foru-context-link {pointer-events:auto;border:0;border-bottom:1px solid #dce7d4;background:transparent;text-align:left;padding:0 0 12px;color:#4e6a52;cursor:pointer;font-family:inherit;}
+.section_home-hero .foru-context-link b {display:block;font-size:12px;font-weight:600;margin-bottom:7px;color:#234e36;}
+.section_home-hero .foru-context-link span {display:block;font-size:10px;line-height:1.5;}
+.section_home-hero .foru-context-link:hover b {text-decoration:underline;}
+.section_home-hero .foru-context-link:focus-visible {outline:2px solid #2778c4;outline-offset:7px;}
+@media(min-width:1440px){.section_home-hero .foru-hero-context {display:block;}}
+@media(prefers-reduced-motion:reduce){.foru-demo-ui * {transition:none!important;animation:none!important;}}
+.foru-art:has(.foru-workflow-trigger) {position:relative;}
+.foru-workflow-trigger {position:absolute;right:10px;bottom:10px;border:1px solid #b9cfae;background:#fff;color:#1d5133;border-radius:6px;padding:7px 10px;font:11px/1.3 Inter,Arial,sans-serif;cursor:pointer;}
+.foru-workflow-trigger:focus-visible {outline:2px solid #2778c4;outline-offset:3px;}
+.foru-demo-footer {flex-shrink:0;background:#edf3e6;}
+.foru-demo-footer>.foru-demo-actions {margin:0;padding:5px 10px;}
+.foru-demo-footer button {font-size:12px;min-height:27px;padding:4px 8px;}
+.foru-demo-mobile .foru-demo-footer button {min-height:44px;}
+.foru-story-visual:has(.foru-workflow-trigger) {position:relative;}
+/* Left-aligned launchers stay clear of phones layered over laptop corners. */
+.foru-demo-start-wrap {align-items:flex-start;}
+.section_home-hero .foru-context-link svg {display:block;margin-top:7px;}
+.journey-visual:has(.foru-journey-trigger) {position:relative;}
+.foru-journey-trigger {top:5px;bottom:auto;}
+/* Existing device transforms can extend a fraction of a pixel past small viewports. */
+.section_home-hero {overflow-x:clip;}

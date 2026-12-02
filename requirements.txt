@@ -1,0 +1,2 @@
+# Reproducible build dependencies. No frontend package install is needed.
+-r requirements.lock

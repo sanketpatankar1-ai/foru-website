@@ -1,0 +1,369 @@
+[
+  {
+    "industry": "retail",
+    "source_url": "https://www.pexels.com/photo/warehouse-worker-in-industrial-storage-facility-31112245/",
+    "download_url": "https://images.pexels.com/photos/31112245/pexels-photo-31112245.jpeg?w=1600&auto=compress",
+    "photographer": "EqualStock IN",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Canon EOS R6m2; photographed 2025-02-06; source location India",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 333222,
+    "original_dimensions": [
+      1600,
+      1067
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/retail-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 48624,
+        "sha256": "18a4048d87e742a4bf28036d2a189084a1d36cb793d0dccfbab09681864c6717"
+      },
+      {
+        "file": "src/assets/foru/images/industries/retail-800.webp",
+        "width": 800,
+        "height": 534,
+        "bytes": 106856,
+        "sha256": "7b409e1cf361478b56b0a96ebd34334514e7dfc7717c5be852c595a2446163f9"
+      },
+      {
+        "file": "src/assets/foru/images/industries/retail-1280.webp",
+        "width": 1280,
+        "height": 854,
+        "bytes": 208490,
+        "sha256": "ff4ba2581cd3b4b4a1684d26f68e8305195cbad8a1b0e1bea42f38169c7f59d1"
+      }
+    ]
+  },
+  {
+    "industry": "manufacturing",
+    "source_url": "https://www.pexels.com/photo/indian-textile-factory-workers-in-production-line-31091545/",
+    "download_url": "https://images.pexels.com/photos/31091545/pexels-photo-31091545.jpeg?w=1600&auto=compress",
+    "photographer": "EqualStock IN",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Canon EOS R6m2; photographed 2025-02-06; source describes Indian factory workers",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 282679,
+    "original_dimensions": [
+      1600,
+      1067
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/manufacturing-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 41636,
+        "sha256": "d6d17716585d2baad080c9970b262b9b328552902cba0d3d5f6dd82916051669"
+      },
+      {
+        "file": "src/assets/foru/images/industries/manufacturing-800.webp",
+        "width": 800,
+        "height": 534,
+        "bytes": 90018,
+        "sha256": "601302492e99428b8c8e16b5d89bdaf48b2699c1812a63fa37fcea3fe3c9318a"
+      },
+      {
+        "file": "src/assets/foru/images/industries/manufacturing-1280.webp",
+        "width": 1280,
+        "height": 854,
+        "bytes": 169444,
+        "sha256": "315aab5cdaf7733ffd37c6e3c015517d46b9fe7a1f50103cd9a35804e6e7c4a1"
+      }
+    ]
+  },
+  {
+    "industry": "education",
+    "source_url": "https://www.pexels.com/photo/indian-students-doing-homework-in-campus-meadow-4622108/",
+    "download_url": "https://images.pexels.com/photos/4622108/pexels-photo-4622108.jpeg?w=1600&auto=compress",
+    "photographer": "Kiran Pokuri Photography",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Canon EOS 700D; photographed 2019-12-03; source location India",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 189707,
+    "original_dimensions": [
+      1600,
+      1067
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/education-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 29048,
+        "sha256": "dd8042508782d84e897e6d7be0c070ef4a4cde6666e98139de91b1ba54858493"
+      },
+      {
+        "file": "src/assets/foru/images/industries/education-800.webp",
+        "width": 800,
+        "height": 534,
+        "bytes": 58390,
+        "sha256": "c2d6d39a62283861efa4d95592dc81813ef7e27e73c5a8c8af0aa474795b3e9c"
+      },
+      {
+        "file": "src/assets/foru/images/industries/education-1280.webp",
+        "width": 1280,
+        "height": 854,
+        "bytes": 104062,
+        "sha256": "a6887b8681fe93ae7c3d682943690a095fa462e88dfac31b51bd0dc0a4081325"
+      }
+    ]
+  },
+  {
+    "industry": "healthcare",
+    "source_url": "https://www.pexels.com/photo/photo-of-a-doctor-standing-with-her-arms-crossed-5738735/",
+    "download_url": "https://images.pexels.com/photos/5738735/pexels-photo-5738735.jpeg?w=1600&auto=compress",
+    "photographer": "dr aparna jaswal",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Canon EOS 5D Mark III; photographed 2020-09-08; source location Delhi, India",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 155158,
+    "original_dimensions": [
+      1600,
+      1067
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/healthcare-v2-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21532,
+        "sha256": "4478c8cee51f6902dc9a902ef904e209e980b11f2727b3ae03eebd4a64bd6807"
+      },
+      {
+        "file": "src/assets/foru/images/industries/healthcare-v2-800.webp",
+        "width": 800,
+        "height": 534,
+        "bytes": 44278,
+        "sha256": "9247c20ec5bfd877aff041569aa5131f4302d7282c7832f7b6f1fd571abbf899"
+      },
+      {
+        "file": "src/assets/foru/images/industries/healthcare-v2-1280.webp",
+        "width": 1280,
+        "height": 854,
+        "bytes": 78018,
+        "sha256": "2825246ab26cd6480c310018dd8966adc4686226ee7319951ec7e3dfe4affbb7"
+      }
+    ]
+  },
+  {
+    "industry": "logistics",
+    "source_url": "https://www.pexels.com/photo/delivery-man-carrying-boxes-6169670/",
+    "download_url": "https://images.pexels.com/photos/6169670/pexels-photo-6169670.jpeg?w=1600&auto=compress",
+    "photographer": "Tima Miroshnichenko",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": false,
+    "provenance": "Sony ILCE-7M3; photographed 2020-11-26",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 161227,
+    "original_dimensions": [
+      1600,
+      1046
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/logistics-480.webp",
+        "width": 480,
+        "height": 314,
+        "bytes": 17546,
+        "sha256": "958047c38359e0961e989730f928ba7bc02ad52830ade3721ef30bfc3944d80e"
+      },
+      {
+        "file": "src/assets/foru/images/industries/logistics-800.webp",
+        "width": 800,
+        "height": 523,
+        "bytes": 38740,
+        "sha256": "a182edc56fac2e30859783089d01d4d57ca53774433c1b22bff1fe3accfb43a4"
+      },
+      {
+        "file": "src/assets/foru/images/industries/logistics-1280.webp",
+        "width": 1280,
+        "height": 837,
+        "bytes": 76774,
+        "sha256": "4c2f6d31fa9f2ac616ac46d40e1b074d993b06f4edb65b92e70d15e147084f30"
+      }
+    ]
+  },
+  {
+    "industry": "ecommerce",
+    "source_url": "https://www.pexels.com/photo/woman-sitting-at-the-table-and-packing-orders-7857532/",
+    "download_url": "https://images.pexels.com/photos/7857532/pexels-photo-7857532.jpeg?w=1600&auto=compress",
+    "photographer": "Kampus Production",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": false,
+    "provenance": "Nikon D600; photographed 2021-03-18; source location Portugal",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 167664,
+    "original_dimensions": [
+      1600,
+      1068
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/ecommerce-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21954,
+        "sha256": "99889ddd5715f5be3b4d2ff9932fc9345332e14fc74b42d79742725fa6f0bc65"
+      },
+      {
+        "file": "src/assets/foru/images/industries/ecommerce-800.webp",
+        "width": 800,
+        "height": 534,
+        "bytes": 45156,
+        "sha256": "0d0c76be152de36704f7b507643cda9f04f7a15bb2d244f8b98e559c66743916"
+      },
+      {
+        "file": "src/assets/foru/images/industries/ecommerce-1280.webp",
+        "width": 1280,
+        "height": 854,
+        "bytes": 81378,
+        "sha256": "b392e7d4306f7e46dd88729bc4f0432046d753b062af6dea4d2ccb83d92754b0"
+      }
+    ]
+  },
+  {
+    "industry": "startups",
+    "source_url": "https://www.pexels.com/photo/cheerful-young-indian-coworkers-with-laptop-discussing-project-in-office-4308091/",
+    "download_url": "https://images.pexels.com/photos/4308091/pexels-photo-4308091.jpeg?w=2400&auto=compress",
+    "photographer": "Ketut Subiyanto",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Sony ILCE-7M3; photographed 2020-04-26; source describes Indian coworkers",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 473303,
+    "original_dimensions": [
+      2400,
+      1600
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/startups-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 27268,
+        "sha256": "7b16fdb4f3e6b5c5be8dd5c9d3dce03f095dc09bccdaad8500f128c67a875a7c"
+      },
+      {
+        "file": "src/assets/foru/images/industries/startups-800.webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 54390,
+        "sha256": "503504ed813a5dd2d9407e9f5d63957669a4430ccc596cacfa53cad4b045329e"
+      },
+      {
+        "file": "src/assets/foru/images/industries/startups-1280.webp",
+        "width": 1280,
+        "height": 853,
+        "bytes": 105376,
+        "sha256": "840a83d914d7b284c90483ad6872e07662700d13a33966ce5ac5a2d2716c53ef"
+      },
+      {
+        "file": "src/assets/foru/images/industries/startups-1920.webp",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 222002,
+        "sha256": "33d417b72696c0ad1dfc9142c9274a1adce8c3615c9026e2ca736d3b430b84f0"
+      }
+    ]
+  },
+  {
+    "industry": "professional",
+    "source_url": "https://www.pexels.com/photo/women-in-office-by-laptop-at-table-18067562/",
+    "download_url": "https://images.pexels.com/photos/18067562/pexels-photo-18067562.jpeg?w=1600&auto=compress",
+    "photographer": "Biyani Girls College",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Nikon D7200; photographed 2022-04-14; source location Jaipur, India",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 213064,
+    "original_dimensions": [
+      1600,
+      1067
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/professional-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 27004,
+        "sha256": "e2cf587e3b4b287abe547051eceae3f95468130b50ec4f98d1bdb2e0b033a667"
+      },
+      {
+        "file": "src/assets/foru/images/industries/professional-800.webp",
+        "width": 800,
+        "height": 534,
+        "bytes": 57002,
+        "sha256": "d0a694978a944ee3c86a1c74cc032a1c8213906153273d8e908570bcd022aa2b"
+      },
+      {
+        "file": "src/assets/foru/images/industries/professional-1280.webp",
+        "width": 1280,
+        "height": 854,
+        "bytes": 106292,
+        "sha256": "69e1bb122037884a2396e37682ddb7a1460e5950c98fdd5fc3a1c11961996eda"
+      }
+    ]
+  },
+  {
+    "industry": "smb",
+    "source_url": "https://www.pexels.com/photo/shopkeeper-in-traditional-indian-market-setting-32913713/",
+    "download_url": "https://images.pexels.com/photos/32913713/pexels-photo-32913713.jpeg?w=1600&auto=compress",
+    "photographer": "Pratik Chavan",
+    "license": "Pexels License \u2014 commercial website use permitted; no implied endorsement; not for standalone resale",
+    "license_url": "https://www.pexels.com/license/",
+    "verified_on": "2026-11-28",
+    "indian_context_verified": true,
+    "provenance": "Named photographer portfolio; source location India; published 2025-07-08; no AI designation. Camera metadata not supplied.",
+    "authenticity_review": "Original photo page, contributor and available capture metadata reviewed; no AI-labeled derivative used. Stock photography, not a FORU project or employee.",
+    "download_bytes": 214241,
+    "original_dimensions": [
+      1600,
+      1600
+    ],
+    "outputs": [
+      {
+        "file": "src/assets/foru/images/industries/smb-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 25914,
+        "sha256": "7408905c3a3f2569e098e9669066a4cc4c998ed2c58462d0fc4be16a7ef3007b"
+      },
+      {
+        "file": "src/assets/foru/images/industries/smb-800.webp",
+        "width": 800,
+        "height": 800,
+        "bytes": 55178,
+        "sha256": "cf200ec0be7c7181dcfe08b543cad4ecb52a00925eeb82fb8e46fd774bc94135"
+      },
+      {
+        "file": "src/assets/foru/images/industries/smb-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "bytes": 101160,
+        "sha256": "72360bc715286b16328de37940fcdc2af80132e65e17194fe7535bc8a2aed5d9"
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+/* Product-interface studies, scoped to the software showcase. */
+.section_stack .foru-card {overflow:hidden; min-width:0;}
+.product-art {position:relative; isolation:isolate; margin:24px -8px -4px; padding:24px 14px 12px; border-radius:18px; background:radial-gradient(ellipse at 90% 0%,#d9efb7,transparent 70%),#edf1e8; color:#173d2b; font-family:Inter,Arial,sans-serif; text-align:left;}
+.section_stack .foru-card:nth-child(2) .product-art {background:radial-gradient(ellipse at 100% 0%,#c4e4f5,transparent 70%),#eef4f4;}
+.section_stack .foru-card:nth-child(3) .product-art {background:radial-gradient(ellipse at 100% 0%,#f6d1dc,transparent 70%),#f5eeeb;}
+.product-ui {padding:17px; background:#fff; border:1px solid #dde4dc; border-radius:12px; box-shadow:0 14px 30px #173d2b12; min-height:278px;}
+.product-ui-top {display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:13px;border-bottom:1px solid #edf0eb;font-size:10px;}
+.product-ui-top span {color:#727c75;font-size:9px;}
+.product-ui-heading {font-size:16px;font-weight:650;letter-spacing:-.5px;line-height:1.3;margin:17px 0;}
+.product-ui small,.product-ui-note small {display:block;font-size:9px;color:#68746b;line-height:1.5;}
+.product-ui-metrics {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.product-ui-metrics>div {padding:10px;background:#f5f7f2;border-radius:7px;}
+.product-ui-metrics strong {display:block;font-size:23px;margin-top:4px;}
+.product-ui i {font-style:normal;}
+.product-ui-metrics i {font-size:8px;color:#6b785a;}
+.product-ui-table>div {display:grid;grid-template-columns:1.8fr .6fr 1fr;align-items:center;gap:5px;padding:10px 0;border-bottom:1px solid #eef0ec;font-size:9px;}
+.product-ui-table>div:first-child {font-size:8px;color:#768178;padding:5px 0;}
+.product-ui em {font-style:normal;font-size:8px;color:#22643e;background:#eaf4e5;padding:4px 6px;border-radius:4px;white-space:nowrap;}
+.product-ui em.product-ui-warn {background:#fff1d9;color:#8b6528;}
+.product-ui-note {position:relative;display:flex;gap:10px;align-items:center;width:calc(100% - 14px);margin:-7px 0 0 14px;padding:12px;background:#fff;border:1px solid #e0e6db;border-radius:10px;box-shadow:0 8px 20px #173d2b0d;}
+.product-ui-note>span {display:grid;place-items:center;background:#dff1cb;border-radius:50%;width:27px;height:27px;flex-shrink:0;font-size:15px;}
+.product-ui-note b {display:block;font-size:11px;margin-bottom:3px;}
+.product-art-caption {display:block;text-align:center;font-size:8px;color:#687268;margin-top:13px;letter-spacing:.3px;}
+.product-ui-pipeline {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.product-ui-pipeline>div {background:#f4f6f3;border-radius:7px;padding:8px;min-width:0;}
+.product-ui-pipeline article {background:white;padding:10px 7px;border:1px solid #e2e7df;border-radius:6px;margin-top:8px;}
+.product-ui-pipeline article b {display:block;font-size:10px;margin:7px 0 3px;}
+.product-ui-pipeline em {display:inline-block;margin-top:10px;font-size:7px;}
+.product-ui-avatar {background:#ebf0df;display:inline-grid;place-items:center;width:24px;height:24px;font-size:8px;border-radius:7px;}
+.product-ui-progress {display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:17px;font-size:8px;color:#677966;}
+.product-ui-progress b {color:#348454;}
+.product-ui-invoice {display:grid;grid-template-columns:1fr auto;gap:7px;background:#f7f8f4;padding:12px;border:1px solid #e9ede3;border-radius:8px;}
+.product-ui-invoice>span {font-size:9px;}
+.product-ui-invoice strong {grid-row:2;font-size:24px;letter-spacing:-1px;}
+.product-ui-invoice em {grid-column:2;grid-row:1/3;align-self:center;}
+.product-ui-bars {height:88px;display:flex;align-items:flex-end;gap:11px;padding:12px 5px 0;border-bottom:1px solid #dfe7dc;margin-top:7px;}
+.product-ui-bars i {display:block;flex:1;height:var(--bar);background:#c2dea0;border-radius:4px 4px 0 0;}
+.product-ui-bars i:nth-last-child(2) {background:#235e3d;}
+.product-ui-axis {display:flex;justify-content:space-between;padding-top:6px;font-size:7px;color:#7a857a;}
+@media(max-width:479px){.product-art{margin-left:0;margin-right:0;padding:17px 10px 10px;}.product-ui{padding:13px;}.product-ui-heading{font-size:15px;}}

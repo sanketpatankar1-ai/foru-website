@@ -1,0 +1,9 @@
+{
+  "hero_dom_sha256": "32c5096aa9c3d70ab11ebccce81524abe102b8da910367287ded2c6976af879d",
+  "protected_files": {
+    "assets/foru/css/foru-home.css": "87502a7f7d9cc8f072e3d23aa1a342b4ca49023c48ebd9c9bf676a54fcad47db",
+    "assets/foru/js/foru-home.js": "4727bc1f1428be0a4688113480fca0497c26f0d7e1a00b84e63ac5c62a060acc",
+    "assets/foru/js/foru-animations.js": "8987a33997969e47ad2df766367f59f0591fe91a4a4dc5970ff5f625100f1783",
+    "assets/foru/css/foru-brand.css": "c85c3d4f44cdd258a5438fdabdd7398c7b7f26f0011b2cb4c68ef211608a981d"
+  }
+}

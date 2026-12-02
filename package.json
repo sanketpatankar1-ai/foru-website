@@ -1,0 +1,18 @@
+{
+  "name": "foru-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build-public.py --production",
+    "build:preview": "python3 scripts/build-public.py",
+    "preview": "python3 scripts/build-public.py && python3 scripts/serve.py --port 8001",
+    "check": "python3 scripts/security-check.py",
+    "audit": "python3 scripts/audit-project.py",
+    "test:inquiry": "node --test tests/inquiry/*.test.mjs",
+    "test:workers": "node --test tests/workers/*.test.mjs",
+    "test:frontend": "node scripts/check-story.cjs && node tests/frontend/demo-state.cjs && node --test tests/frontend/performance.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,60 @@
+/* Photography and process previews: Industries page only. Shared hero/demos untouched. */
+.foru-industries-page .industry-catalog { --industry-ink:#123c2a; --industry-line:#dfe7d8; --industry-ease:cubic-bezier(.22,1,.36,1); }
+.foru-industries-page .industry-sectionbar { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:28px; }
+.foru-industries-page .industry-sectionbar h2 { font-size:24px; line-height:1.3; font-weight:500; letter-spacing:-.025em; margin:0; max-width:450px; }
+.foru-industries-page .industry-sectionbar p { font-size:12px; line-height:1.6; color:#647063; max-width:330px; margin:0; }
+.foru-industries-page .industry-catalog > .industry-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:28px; }
+.foru-industries-page .industry-grid > .industry-card { padding:0!important; margin:0; border:1px solid var(--industry-line); border-radius:24px; background:#fff!important; align-self:start; min-width:0; height:auto; overflow:hidden; box-shadow:none; }
+.foru-industries-page .industry-grid > .industry-card:hover { transform:none; box-shadow:0 10px 30px #15341c08; }
+.foru-industries-page .industry-card--featured { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); }
+.foru-industries-page .industry-photo { position:relative; margin:0; aspect-ratio:16/10; background:#eef2eb; overflow:hidden; isolation:isolate; }
+.foru-industries-page .industry-card--featured .industry-photo { aspect-ratio:auto; min-height:100%; }
+.foru-industries-page .industry-photo-motion { position:absolute; inset:-3% 0; }
+.foru-industries-page .industry-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:var(--photo-position,50% 50%); transition:transform .8s var(--industry-ease); }
+.foru-industries-page .industry-photo figcaption { position:absolute; z-index:1; left:16px; bottom:16px; right:16px; display:flex; justify-content:flex-start; }
+.foru-industries-page .industry-photo figcaption span { color:#283e30; background:#fffffff0; border-radius:6px; padding:5px 9px; font-size:10px; line-height:1.5; text-decoration:none; }
+.foru-industries-page .industry-content { padding:30px; min-width:0; }
+.foru-industries-page .industry-card--featured .industry-content { padding:38px; }
+.foru-industries-page .industry-category { display:flex; align-items:center; gap:10px; color:#4f7257; font-size:10px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:14px; font-weight:600; }
+.foru-industries-page .industry-category span { font-variant-numeric:tabular-nums; color:#668365; }
+.foru-industries-page .industry-card h2 { color:var(--industry-ink); font-weight:500; font-size:28px; line-height:1.2; letter-spacing:-.03em; margin:0 0 14px; }
+.foru-industries-page .industry-card--featured h2 { font-size:34px; }
+.foru-industries-page .industry-card .industry-problem { color:#526053; font-size:15px; line-height:1.7; }
+.foru-industries-page .industry-card .foru-detail { margin:18px 0 20px; border-color:var(--industry-line); }
+.foru-industries-page .industry-card summary { font-size:13px; min-height:48px; }
+.foru-industries-page .industry-card .foru-detail p { font-size:14px; line-height:1.7; }
+.foru-industries-page .industry-workflow { padding-top:4px; }
+.foru-industries-page .industry-workflow-label { font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:#6d7b69; margin:0 0 12px; }
+.foru-industries-page .industry-flow-map { position:relative; }
+.foru-industries-page .industry-connectors { position:absolute; inset:0; width:100%; height:166px; color:#afc5a3; pointer-events:none; }
+.foru-industries-page .industry-connectors .industry-route { fill:none; stroke:#afc5a3; stroke-width:1.4; }
+.foru-industries-page .industry-connectors .industry-route-progress { fill:none; stroke:#3b7850; stroke-width:1.8; }
+.foru-industries-page .industry-card .industry-flow { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:70px 70px; gap:26px 24px; list-style:none; padding:0; margin:0; position:relative; }
+.foru-industries-page .industry-flow li { display:block; background:none; padding:0; margin:0; border:0; border-radius:0; min-width:0; }
+.foru-industries-page .industry-flow li::after { content:none!important; }
+.foru-industries-page .industry-flow li:nth-child(3) { grid-column:2; grid-row:2; }
+.foru-industries-page .industry-flow li:nth-child(4) { grid-column:1; grid-row:2; }
+.foru-industries-page .industry-step { position:relative; width:100%; height:70px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; padding:10px 14px; border:1px solid #dce5d5; border-radius:11px; background:#fafcf8; text-align:left; font:inherit; color:#35563b; cursor:pointer; transition:background .25s,border-color .25s,box-shadow .25s; }
+.foru-industries-page .industry-flow .industry-step span { display:block; color:#64815e; font-size:10px; line-height:1.2; margin:0; font-weight:500; }
+.foru-industries-page .industry-flow .industry-step strong { font-size:13px; line-height:1.3; font-weight:500; overflow-wrap:normal; white-space:normal; }
+.foru-industries-page .industry-step[aria-pressed=true] { background:#edf6e3; border-color:#88ad76; color:#143e27; }
+.foru-industries-page .industry-step[aria-pressed=true] span { color:#2b6840; }
+.foru-industries-page .industry-flow-description { min-height:58px; margin:14px 0 0; font-size:12px!important; line-height:1.6!important; color:#63705f!important; }
+.foru-industries-page .industry-cta { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:18px; margin-top:14px; border-top:1px solid var(--industry-line); color:#16482b; font-size:13px; font-weight:600; text-decoration:none; }
+.foru-industries-page .industry-cta span { font-size:20px; font-weight:400; transition:transform .3s var(--industry-ease); }
+.foru-industries-page .industry-photo-note { color:#70806b; font-size:11px; line-height:1.6; margin:28px 0 0; }
+.foru-industries-page :is(.industry-step,.industry-cta):focus-visible { outline:2px solid #28683e; outline-offset:3px; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { .foru-industries-page .industry-photo:hover img { transform:scale(1.04); } .foru-industries-page .industry-cta:hover span { transform:translateX(4px); } .foru-industries-page .industry-step:hover { border-color:#87a777; box-shadow:0 2px 8px #244e2310; } }
+@media(max-width:1023px) { .foru-industries-page .industry-card--featured { display:block; } .foru-industries-page .industry-card--featured .industry-photo { aspect-ratio:16/9; min-height:0; } .foru-industries-page #healthcare .industry-photo { aspect-ratio:16/10; }  .foru-industries-page .industry-content,.foru-industries-page .industry-card--featured .industry-content { padding:26px; } }
+@media(max-width:767px) { .foru-industries-page .industry-catalog { padding:40px 20px; } .foru-industries-page .industry-sectionbar { display:block; margin-bottom:24px; } .foru-industries-page .industry-sectionbar p { margin-top:12px; } .foru-industries-page .industry-catalog > .industry-grid { grid-template-columns:1fr; gap:24px; } .foru-industries-page .industry-card--featured { grid-column:auto; } .foru-industries-page .industry-content,.foru-industries-page .industry-card--featured .industry-content { padding:24px 22px; } .foru-industries-page .industry-card h2,.foru-industries-page .industry-card--featured h2 { font-size:27px; } .foru-industries-page .industry-step { padding:10px; } .foru-industries-page .industry-photo figcaption { left:12px; bottom:12px; } .foru-industries-page .industry-flow-description { min-height:77px; } }
+@media(prefers-reduced-motion:reduce) { .foru-industries-page .industry-photo img,.foru-industries-page .industry-cta span,.foru-industries-page .industry-step { transition:none; } }
+
+/* A wide collaboration story preserves both faces instead of a tight portrait crop. */
+@media(min-width:768px) {
+ .foru-industries-page #startups { display:block; }
+ .foru-industries-page #startups .industry-photo { aspect-ratio:2/1; min-height:0; }
+ .foru-industries-page #startups .industry-content { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:48px; align-items:start; }
+ .foru-industries-page #startups .industry-content > :not(.industry-workflow) { grid-column:1; }
+ .foru-industries-page #startups .industry-workflow { grid-column:2; grid-row:1 / span 5; }
+ .foru-industries-page #startups .industry-cta { margin-top:0; }
+}

@@ -1,0 +1,49 @@
+/* Legal pages only. Keep shared branding and motion untouched. */
+body:has(.foru-legal){--legal-offset:110px}
+body:has(.foru-legal) .page-wrapper{overflow:visible}
+body:has(.foru-legal) .navbar_component{position:sticky!important;top:0!important}
+.foru-legal{color:#111513;background:#fff;font:inherit;min-width:0;scroll-margin-top:var(--legal-offset,110px)}
+.foru-legal *{box-sizing:border-box}
+.foru-legal a{color:#1f5132;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.foru-legal a:focus-visible,.foru-legal summary:focus-visible{outline:3px solid #1f5132;outline-offset:4px;border-radius:3px}
+.foru-legal-skip{position:fixed;left:20px;top:12px;z-index:1100;padding:12px 18px;background:#fff;transform:translateY(-180px);color:#1f5132}
+.foru-legal-skip:focus{transform:none;outline:3px solid #1f5132;outline-offset:3px}
+.foru-legal-review{padding:14px max(20px,calc((100% - 1160px)/2));background:#eaf1e9;border-bottom:1px solid #cbd8ce;color:#263e2d;font-size:.9rem;line-height:1.65}
+.foru-legal-hero{padding:48px max(20px,calc((100% - 1160px)/2)) 40px;border-bottom:1px solid #dde5de;background:#f5f8f4}
+.foru-legal-eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#1f5132;margin:0 0 16px;font-weight:600}
+.foru-legal h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;letter-spacing:-.035em;font-weight:500;margin:0 0 20px}
+.foru-legal-intro{max-width:64ch;color:#435247;line-height:1.7;margin:0}
+.foru-legal-dates{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 0;font-size:.9rem;line-height:1.6}
+.foru-legal-dates div{display:flex;flex-wrap:wrap;gap:6px}.foru-legal-dates dt{font-weight:600}.foru-legal-dates dd{margin:0;color:#435247}
+.foru-legal-shell{display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start;gap:64px;max-width:1200px;padding:40px 20px 80px;margin:auto}
+.foru-legal-toc{position:sticky;top:var(--legal-offset,110px);max-height:calc(100dvh - var(--legal-offset,110px) - 24px);overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px 0;border-right:1px solid #dde5de;scrollbar-width:thin}
+.foru-legal-toc h2,.foru-legal-mobile summary{font-size:1rem;font-weight:600;line-height:1.5;margin:0 0 14px}
+.foru-legal-toc ol,.foru-legal-mobile ol{margin:0;padding-left:23px}
+.foru-legal-toc li,.foru-legal-mobile li{padding:0 0 8px 3px;font-size:.86rem;line-height:1.5}
+.foru-legal-toc a,.foru-legal-mobile a{display:block;padding:5px 4px;text-decoration:none}
+.foru-legal-toc a[aria-current="location"],.foru-legal-mobile a[aria-current="location"]{color:#173d25;background:#eaf1e9;box-shadow:-3px 0 #1f5132;font-weight:600}
+.foru-legal-mobile{display:none}
+.foru-legal-content{max-width:74ch;min-width:0;font-size:1rem;line-height:1.85;overflow-wrap:anywhere}
+.foru-legal-content section{scroll-margin-top:var(--legal-offset,110px);margin-top:36px;padding-top:28px;border-top:1px solid #dde5de}
+.foru-legal-content section:first-child{margin-top:0;padding-top:0;border:0}
+.foru-legal-content h2{font-size:clamp(1.3rem,2.5vw,1.65rem);line-height:1.35;font-weight:600;letter-spacing:-.015em;margin:0 0 16px;overflow-wrap:anywhere}
+.foru-legal-content h3{font-size:1.1rem;line-height:1.4;font-weight:600;margin:24px 0 10px}
+.foru-legal-content p{margin:0 0 18px;color:#343f37}
+.foru-legal-related{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:36px;padding-top:24px;border-top:1px solid #dde5de}
+@media(max-width:900px){.foru-legal-shell{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px}.foru-legal-toc{display:none}.foru-legal-mobile{display:block;max-width:74ch;width:100%;margin:0 auto;border:1px solid #cbd8ce;border-radius:8px;padding:16px;background:#f8faf7}.foru-legal-mobile summary{cursor:pointer;margin:0;min-height:28px}.foru-legal-mobile[open] summary{margin-bottom:16px}.foru-legal-mobile a{min-height:44px;display:flex;align-items:center}.foru-legal-content{width:100%;margin:0 auto}.foru-legal-hero{padding-top:32px;padding-bottom:28px}}
+@media(max-width:480px){.foru-legal-dates{display:grid;gap:10px}.foru-legal-content{line-height:1.8}.foru-legal-content section{margin-top:28px;padding-top:22px}}
+@media(prefers-reduced-motion:reduce){body:has(.foru-legal){scroll-behavior:auto!important}.foru-legal *{scroll-behavior:auto!important}}
+@media print{
+@page{margin:18mm}
+body:has(.foru-legal) .navbar_component,.footer_component,.foru-legal-toc,.foru-legal-mobile,.foru-legal-skip,.foru-legal-related{display:none!important}
+.foru-legal,.foru-legal-hero,.foru-legal-review{background:#fff!important;color:#000!important}
+/* Review status remains visible when an unapproved local copy is printed. */
+.foru-legal-review{padding:0 0 12pt;border-bottom:1px solid #888}
+.foru-legal-hero{padding:16pt 0;border-bottom:1px solid #888}
+.foru-legal-shell{display:block;max-width:none;padding:20pt 0 0;margin:0}
+.foru-legal-content{max-width:none;font-size:11pt;line-height:1.6}
+.foru-legal-content h2,.foru-legal-content h3{break-after:avoid;page-break-after:avoid}
+.foru-legal-content p{orphans:3;widows:3;color:#000}
+.foru-legal-content section{scroll-margin:0;margin-top:22pt;padding-top:16pt}
+.foru-legal h1{font-size:25pt;color:#000}.foru-legal a{color:#000;text-decoration:underline}
+}

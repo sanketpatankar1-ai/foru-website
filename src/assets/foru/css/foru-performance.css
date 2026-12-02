@@ -1,0 +1,25 @@
+/* Keep the same content and layout with a smaller rendering budget. */
+html[data-foru-motion="light"] *,
+html[data-foru-motion="light"] *::before,
+html[data-foru-motion="light"] *::after {
+  animation: none !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}
+html[data-foru-motion="light"] .navbar_component,
+html[data-foru-motion="light"] .navbar_link,
+html[data-foru-motion="light"] .navbar_dropdown-toggle,
+html[data-foru-motion="light"] .navbar_dropdown-list {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-foru-motion="light"] .marquee_track { will-change: auto; }
+html[data-foru-hidden="true"] *,
+html[data-foru-hidden="true"] *::before,
+html[data-foru-hidden="true"] *::after,
+.section_home-hero[data-foru-visible="false"] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,3 @@
+# Exact versions verified in this workspace; update together and run the regression suite.
+beautifulsoup4==4.12.3
+soupsieve==4.1.3

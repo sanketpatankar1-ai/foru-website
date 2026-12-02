@@ -1,0 +1,120 @@
+/* FORU standalone foundation. Original CSS; no downloaded Cashfree styles required.
+ * DM Sans is self-hosted under SIL OFL; system sans remains the fallback. */
+/* DM Sans: Google Fonts, SIL Open Font License 1.1; see fonts/OFL.txt. */
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,*::before,*::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#FFF; color:#101417; font-family:'DM Sans',Arial,sans-serif; font-size:16px; line-height:1.5; }
+img { max-width:100%; height:auto; vertical-align:middle; border:0; }
+svg { vertical-align:middle; }
+a { color:inherit; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+h1,h2,h3,h4,p { margin:0 0 16px; }
+h1,h2,h3,h4 { font-weight:500; line-height:1.14; letter-spacing:-.035em; }
+ul,ol { margin:0 0 16px; padding-left:24px; }
+button,a,summary { -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+.w-inline-block { display:inline-block; max-width:100%; }
+.w-nav-brand { display:block; flex-shrink:0; }
+.w-nav-link { text-decoration:none; }
+.w-dropdown { position:relative; }
+.w-dropdown-toggle { user-select:none; }
+.w-dropdown-list { display:none; }
+.w-embed::before,.w-embed::after { content:''; display:table; }
+.padding-global { padding-left:5%; padding-right:5%; }
+.container-large { width:100%; max-width:1280px; margin-left:auto; margin-right:auto; }
+.heading-style-h1 { font-size:64px; line-height:1.14; }
+.heading-style-h2 { font-size:56px; line-height:1.14; font-weight:500; }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:6px 20px; border:1px solid #000; border-radius:14px; color:#FFF; background:#000; text-align:center; text-decoration:none; font-size:16px; font-weight:500; line-height:1.36; gap:8px; }
+.button-title { color:inherit; }
+.button:hover { background:#183527; border-color:#183527; }
+.button.is-secondary { background:#FFF; color:#111; border-color:#111; }
+.button.is-secondary:hover { background:#F1F5F9; }
+.background-color-white { background:#FFF; }
+.dark-bg { color:#FFF; }
+.navbar_logo-link { flex-shrink:0; }
+@media(max-width:991px) { .heading-style-h1 { font-size:48px; } .heading-style-h2 { font-size:48px; } .padding-global { padding-left:24px; padding-right:24px; } }
+@media(max-width:767px) { .heading-style-h1 { font-size:36px; } .heading-style-h2 { font-size:32px; } .button { font-size:14px; } }
+
+/* Static document navigation and team attribution; no runtime layout changes. */
+.foru-breadcrumbs{max-width:1240px;margin:auto;padding:18px 24px;font-size:.875rem;color:#475569}
+.foru-breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.foru-breadcrumbs li+li::before{content:"/";margin-right:8px;color:#64748b}
+.foru-breadcrumbs a,.foru-related-services a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+.foru-related-services{max-width:1240px;margin:auto;padding:32px 24px}
+.foru-related-services ul{display:flex;flex-wrap:wrap;gap:16px 32px;padding-left:20px}
+.foru-team-bio{max-width:480px;font-size:.875rem;line-height:1.65;color:#cbd5e1}
+.foru-team-bio p{margin:0 0 8px}.foru-team-bio a{color:#e2e8f0;text-decoration:underline}

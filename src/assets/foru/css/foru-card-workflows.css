@@ -1,0 +1,12 @@
+/* Compact connected workflows for all service capability cards. */
+.foru-card .foru-mini-visual{margin-top:24px;padding:18px 16px 14px;background:linear-gradient(145deg,#ffffffb8,#eaf3df80);border:1px solid #dbe6d1;border-radius:16px}
+.foru-card .foru-mini-visual>.foru-visual-caption{display:flex;align-items:center;gap:7px;color:#4d6c50;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}
+.foru-card .foru-mini-visual>.foru-visual-caption:before{content:'';width:5px;height:5px;flex:none;border-radius:50%;background:#7ca65b;box-shadow:0 0 0 3px #e2efd3}
+.foru-card .foru-mini-visual .foru-flow{display:grid;grid-template-columns:1fr;gap:0;margin:15px 0 0;padding:0}
+.foru-card .foru-mini-visual .foru-flow li{display:flex;align-items:center;gap:12px;min-height:42px;flex:none;padding:5px 0;border:0;border-radius:0;background:none;position:relative;isolation:isolate}
+.foru-card .foru-mini-visual .foru-flow li:not(:last-child):after{content:'';position:absolute;left:13px;right:auto;top:31px;bottom:-6px;width:1px;height:auto;transform:none;background:linear-gradient(#a2c480,#d0dfbe);z-index:-1}
+.foru-card .foru-mini-visual .foru-flow li>span{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;margin:0;border-radius:50%;border:1px solid #cfdfbd;background:#fff;color:#477043;font-size:10px;font-weight:600;line-height:1;box-shadow:0 2px 3px #213b1a05}
+.foru-card .foru-mini-visual .foru-flow li:first-child>span{background:#e3f4cc;border-color:#c3dfa4;color:#245332}
+.foru-card .foru-mini-visual .foru-flow li:last-child>span{background:#004325;border-color:#004325;color:#e0fac2;box-shadow:0 3px 8px #00432518}
+.foru-card .foru-mini-visual .foru-flow strong{font-size:13px;font-weight:500;line-height:1.4;color:#213b29;overflow-wrap:normal;word-break:normal;min-width:0}
+@media(max-width:767px){.foru-card .foru-mini-visual{padding:17px 15px 12px}.foru-card .foru-mini-visual .foru-flow li{min-height:40px}}

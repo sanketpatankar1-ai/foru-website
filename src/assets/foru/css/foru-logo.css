@@ -1,0 +1,4 @@
+/* Owner-uploaded artwork; show its full proportions without the former crop. */
+.navbar_logo-link .foru-nav-logo { display:block; width:132px; height:44px; flex:0 0 auto; }
+.navbar_logo-link .foru-nav-logo img { display:block; width:100%; height:100%; object-fit:contain; position:static; max-width:100%; }
+.footer_component .foru-footer-logo { display:block; width:132px; height:44px; object-fit:contain; border-radius:4px; }

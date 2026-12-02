@@ -1,0 +1,40 @@
+{
+  "output": "build/foru",
+  "pages": [
+    "index.html",
+    "about-us/index.html",
+    "contact-us/index.html",
+    "industries/index.html",
+    "our-work/index.html",
+    "privacypolicy/index.html",
+    "tnc/index.html",
+    "services/website-development/index.html",
+    "services/custom-software-development/index.html",
+    "services/ai-and-automation/index.html",
+    "services/sales-and-marketing/index.html",
+    "services/mobile-app-development/index.html",
+    "services/saas-development/index.html",
+    "services/cloud-solutions/index.html",
+    "services/ui-ux-design/index.html"
+  ],
+  "asset_directory": "assets/foru",
+  "libraries": [
+    "gsap.min.js",
+    "ScrollTrigger.min.js"
+  ],
+  "source": "src",
+  "legal_publication": {
+    "approved": false,
+    "effective_date": null,
+    "last_updated_date": null,
+    "review_mode": "local-only",
+    "required_before_release": [
+      "Verified legal operator and business structure",
+      "Official address, monitored legal/privacy email and grievance contact",
+      "Verified live providers, cookies, retention and data-transfer arrangements",
+      "Approved commercial policies and legal text",
+      "Owner-approved effective and last-updated dates",
+      "Final owner publication approval"
+    ]
+  }
+}

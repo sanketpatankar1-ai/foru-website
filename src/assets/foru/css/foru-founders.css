@@ -1,0 +1,44 @@
+/* About-only founder grid. No scroll effects, pinning, sticky elements or switching. */
+.foru-founders{max-width:1240px;margin:0 auto;padding:48px 24px 64px;color:#143e2d}
+.foru-founders .founders-heading{text-align:center;max-width:780px;margin:0 auto 34px}
+.foru-founders .founders-heading h2{font-size:clamp(34px,4vw,56px);margin:14px 0}
+.foru-founders .founders-heading p{color:#627166;margin:0;font-size:18px}
+.foru-founders .founders-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.foru-founders .founder-panel{min-width:0;background:#fff;border:1px solid #dce6d8;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s}
+.foru-founders .founder-photo{height:340px;position:relative;background:#eef5e8;overflow:hidden;isolation:isolate}
+.foru-founders .founder-photo:before{content:'';position:absolute;inset:35px -35px -140px 70px;border:1px solid #cbdcbf;border-radius:50%;z-index:-1;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.foru-founders .founder-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:transform .6s cubic-bezier(.22,1,.36,1);transform-origin:center bottom}
+.foru-founders .founder-info{padding:25px 26px 24px;display:flex;flex:1;flex-direction:column}
+.foru-founders .founder-role{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#587450}
+.foru-founders h3{font-size:clamp(24px,2.3vw,31px);letter-spacing:-.035em;margin:10px 0 15px;color:#133d2a}
+.foru-founders .founder-description{font-size:15px;line-height:1.7;color:#607063;margin:0 0 22px}
+.foru-founders .founder-linkedin{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:space-between;min-height:44px;border-top:1px solid #e1e9dd;padding-top:14px;text-decoration:none;font-size:14px;font-weight:600;color:#194a31}
+.foru-founders .founder-linkedin:before{content:'';position:absolute;top:-1px;left:0;height:2px;width:100%;background:#79a65c;transform:scaleX(.14);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.foru-founders .founder-arrow{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.foru-founders .founder-linkedin:focus-visible{outline:3px solid #5a8a43;outline-offset:5px;border-radius:3px}
+@media(hover:hover){.foru-founders .founder-panel:hover{transform:translateY(-4px);border-color:#b3cca4;box-shadow:0 18px 32px -24px #1a4a3555}.foru-founders .founder-panel:hover .founder-photo img{transform:scale(1.04)}.foru-founders .founder-panel:hover .founder-photo:before{transform:translate(-8px,-6px)}.foru-founders .founder-panel:hover .founder-linkedin:before{transform:scaleX(1)}.foru-founders .founder-linkedin:hover .founder-arrow{transform:translate(3px,-3px)}}
+@media(min-width:768px) and (max-width:1023px){.foru-founders .founders-grid{gap:16px}.foru-founders .founder-photo{height:280px}.foru-founders .founder-info{padding:22px 18px}.foru-founders h3{font-size:25px}}
+@media(max-width:767px){.foru-founders{padding:32px 20px 42px}.foru-founders .founders-grid{grid-template-columns:1fr;gap:24px;max-width:430px;margin:auto}.foru-founders .founder-photo{height:360px}.foru-founders .founders-heading{text-align:left;margin-bottom:26px}.foru-founders h3{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.foru-founders *, .foru-founders *:before{animation:none!important;transition:none!important}.foru-founders .founder-panel:hover,.foru-founders .founder-panel:hover .founder-photo img{transform:none}}
+
+/* Owner correction: exact complete PDF artwork, three cards in one row. */
+.foru-founders .founder-panel{border:0;border-radius:22px;background:transparent;box-shadow:none}
+.foru-founders .founder-photo{height:auto!important;aspect-ratio:274/464;background:transparent;border-radius:22px;overflow:hidden}
+.foru-founders .founder-photo:before{display:none}
+.foru-founders .founder-photo img{width:100%;height:100%;object-fit:contain;transform:none!important}
+.foru-founders .founder-info{position:relative;padding:12px 10px 0;flex:0}
+.foru-founders .founder-role,.foru-founders .founder-info h3,.foru-founders .founder-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foru-founders .founder-linkedin{margin:0;padding-top:12px}
+@media(hover:hover){.foru-founders .founder-panel:hover{box-shadow:none}}
+/* Clip entrance translations without creating horizontal page scrolling. */
+.foru-founders{overflow:clip}
+.foru-founders.is-revealing .founder-panel{transition:none;will-change:transform,opacity}
+
+.foru-founders .founders-grid{position:relative;isolation:isolate}
+.foru-founders .founder-panel{position:relative;z-index:1;overflow:visible}
+.foru-founders .founder-center{z-index:2}
+
+/* The complete original artwork is the accessible profile link. */
+.foru-founders .founder-card-link{display:block;line-height:0;border-radius:22px;text-decoration:none;cursor:pointer}
+.foru-founders .founder-card-link:focus-visible{outline:3px solid #5a8a43;outline-offset:5px}
+.foru-founders .founder-info{padding:0;height:0}

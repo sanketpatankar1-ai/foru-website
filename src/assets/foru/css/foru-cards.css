@@ -1,0 +1,74 @@
+/* Shared content-card architecture. No hero, navigation, device-screen or dialog rules. */
+.foru-reference { --card-ease:cubic-bezier(.22,1,.36,1); --card-line:#dfe6d9; }
+.foru-reference :is(.foru-grid-2,.foru-grid-3,.collect_grid) { align-items:start; }
+.foru-reference :is(.foru-grid-2,.foru-grid-3) > .foru-card,
+.foru-reference .collect_grid > .collect_item { align-self:start; height:auto; min-height:0; }
+.foru-reference .collect_grid > .collect_item { justify-content:flex-start!important; }
+.foru-reference .collect_item > a:last-child { margin-top:16px; display:inline-flex; align-self:flex-start; gap:8px; }
+.foru-reference :is(.foru-card,.collect_item) { transition:transform .28s var(--card-ease),border-color .28s,box-shadow .28s; }
+.foru-reference :is(.foru-card,.collect_item):focus-within { border-color:#88ae78; }
+.foru-reference .foru-detail { min-width:0; }
+.foru-reference .foru-detail > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; list-style:none; padding-right:2px; }
+.foru-reference .foru-detail > summary::-webkit-details-marker { display:none; }
+.foru-reference .foru-detail > summary::after,
+.foru-reference .faq_question::after { content:''; width:7px; height:7px; flex:none; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); transition:transform .3s var(--card-ease); margin:0 7px 4px; }
+.foru-reference .foru-detail > summary[aria-expanded=true]::after,
+.foru-reference .faq_question[aria-expanded=true]::after { transform:rotate(225deg); }
+.foru-reference .foru-disclosure-moving { overflow:hidden; }
+.foru-reference .foru-disclosure-content { display:flow-root; }
+.foru-reference .foru-disclosure-content[inert] { pointer-events:none; }
+.foru-reference .faq_question { width:100%; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.foru-reference .faq_answer.foru-disclosure-content { display:flow-root!important; max-height:none!important; }
+.foru-reference .faq_answer.foru-disclosure-content[hidden] { display:none!important; }
+.foru-reference[data-reference=faq] .foru-grid-2 { grid-template-columns:1fr; gap:12px; max-width:900px; margin:0 auto; }
+.foru-reference[data-reference=faq] .faq_item { padding:22px 26px; box-shadow:none; }
+.foru-reference[data-reference=faq] .faq_item:hover { transform:none; }
+.foru-reference[data-reference=faq] .faq_answer { padding-top:12px; }
+/* Services: keep the existing asymmetric 3:2 bento and palette; remove row stretch. */
+.foru-reference .collect_grid { row-gap:24px!important; }
+.foru-reference .collect_item .foru-art { margin:20px auto 0; }
+.foru-reference .collect_item .foru-detail { margin-bottom:0; }
+/* Software: alternating, full-width product stories instead of another tile grid. */
+.foru-reference#solutions .foru-grid-3 { grid-template-columns:1fr; gap:28px; }
+.foru-reference#solutions .foru-card { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); column-gap:46px; row-gap:12px; padding:38px; border:1px solid var(--card-line); border-radius:24px; }
+.foru-reference#solutions .foru-card > :not(.product-art) { grid-column:1; margin-top:0; margin-bottom:0; }
+.foru-reference#solutions .foru-card > .foru-mockup-label { justify-self:start; }
+.foru-reference#solutions .foru-card > .product-art { grid-column:2; grid-row:1 / span 5; align-self:center; margin:0; }
+.foru-reference#solutions .foru-card:nth-child(even) > :not(.product-art) { grid-column:2; }
+.foru-reference#solutions .foru-card:nth-child(even) > .product-art { grid-column:1; }
+.foru-reference#solutions .foru-card:hover { transform:none; }
+/* Automation: a connected process rail alongside the existing live demonstration. */
+.foru-reference#automation .foru-story-step { padding:20px 12px 24px 26px; position:relative; border-left:1px solid #b7cbb0; }
+.foru-reference#automation .foru-story-step::before { content:''; position:absolute; left:-5px; top:30px; width:9px; height:9px; border-radius:50%; background:#fff; border:1px solid #8ca784; transition:background .25s,box-shadow .25s; }
+.foru-reference#automation .foru-story-step.is-active::before { background:#00773f; box-shadow:0 0 0 5px #e2efd5; }
+.foru-reference#automation .foru-story-step.is-active { border-color:#00773f; background:linear-gradient(90deg,#e8f4dc88,transparent); }
+.foru-reference#automation .foru-story-step button > span { font-variant-numeric:tabular-nums; font-size:12px; }
+/* Growth: a journey map, not a fabricated performance chart. */
+.foru-reference#growth > div { align-items:start!important; }
+.foru-reference#growth .foru-growth-journey { margin-top:24px; padding-top:22px; border-top:1px solid #b2c6a2; }
+.foru-growth-journey figcaption { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#376344; margin-bottom:12px; }
+.foru-growth-journey svg { width:100%; height:auto; display:block; overflow:visible; }
+.foru-growth-journey text { font-family:inherit; font-size:11px; fill:#254c32; }
+.foru-growth-journey .journey-route { stroke:#00773f; stroke-width:2; fill:none; }
+/* Why FORU: numbered editorial arguments, no repeated product windows. */
+.foru-reference#why-foru .foru-grid-3 { grid-template-columns:1fr 1fr; gap:0 56px; counter-reset:foru-reason; }
+.foru-reference#why-foru .foru-card { counter-increment:foru-reason; background:transparent!important; border:0; border-top:1px solid #cbdac2; border-radius:0; padding:28px 0 32px 48px; position:relative; }
+.foru-reference#why-foru .foru-card::before { content:counter(foru-reason,decimal-leading-zero); position:absolute; top:31px; left:0; background:none!important; width:auto; height:auto; color:#52805a; font:500 12px/1.5 monospace; }
+.foru-reference#why-foru .foru-card h3 { font-size:23px; line-height:1.3; font-weight:500; }
+.foru-reference#why-foru .foru-card:hover { transform:none; box-shadow:none; }
+/* Internal pages: capability columns, clean timeline insets and editorial rows. */
+.foru-reference[data-reference=service-body] > .foru-grid-3 { gap:20px; }
+.foru-reference[data-reference=service-body] > .foru-grid-3 > .foru-card { border-top:3px solid #c5d9b7; border-radius:8px 8px 22px 22px; }
+.foru-reference[data-reference=service-body] .foru-mini-visual { border:0; border-top:1px solid #d2dfc6; border-radius:0; padding:18px 0 0; background:none; }
+.foru-reference[data-card-page=industries] > .foru-grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.foru-reference[data-card-page=industries] .foru-card { background:#fff!important; border:1px solid var(--card-line); padding:28px; }
+.foru-reference[data-card-page=industries] .foru-card > h2 { color:#173c24; font-weight:500; }
+.foru-reference[data-card-page=work] > .foru-grid-3 { grid-template-columns:1fr; gap:28px; }
+.foru-reference[data-card-page=work] .foru-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px 38px; padding:34px; }
+.foru-reference[data-card-page=work] .foru-card > :not(.foru-art) { grid-column:1; margin:0; }
+.foru-reference[data-card-page=work] .foru-card > .foru-art { grid-column:2; grid-row:1 / span 6; align-self:center; margin:0; }
+.foru-reference[data-card-page=about] .foru-card { border:0; border-left:2px solid #abc69a; border-radius:0; background:transparent!important; padding:8px 24px 18px; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { .foru-reference .collect_item:hover { transform:translateY(-2px); box-shadow:0 12px 26px #153e1e0a; } .foru-reference .foru-card > a:hover,.foru-reference .collect_item > a:hover { text-decoration:underline; text-underline-offset:5px; } }
+@media(max-width:991px) { .foru-reference#solutions .foru-card { column-gap:24px; padding:26px; } .foru-reference#why-foru .foru-grid-3 { gap:0 28px; } }
+@media(max-width:767px) { .foru-reference#solutions .foru-card,.foru-reference[data-card-page=work] .foru-card { display:block; padding:24px; } .foru-reference#solutions .foru-card > * + *,.foru-reference[data-card-page=work] .foru-card > * + * { margin-top:16px; } .foru-reference#solutions .foru-card > .product-art { margin-top:24px; } .foru-reference#why-foru .foru-grid-3,.foru-reference[data-card-page=industries] > .foru-grid-3 { grid-template-columns:1fr; } .foru-reference#why-foru .foru-card { padding:24px 0 28px 38px; } .foru-reference[data-reference=faq] .faq_item { padding:20px; } }
+@media(prefers-reduced-motion:reduce) { .foru-reference :is(.foru-card,.collect_item,.foru-detail > summary::after,.faq_question::after) { transition:none!important; } }

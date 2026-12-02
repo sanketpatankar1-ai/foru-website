@@ -1,0 +1,91 @@
+{
+  "name": "FORU",
+  "production_origin": "https://foru.services",
+  "inquiry_endpoint": null,
+  "pages": {
+    "index.html": {
+      "title": "FORU | Software Development & AI Automation Services",
+      "description": "FORU builds business websites, custom ERP and CRM software, and AI-assisted workflows. Explore our services and discuss your project with the team.",
+      "indexable": true
+    },
+    "about-us/index.html": {
+      "title": "About FORU | Software Development & Digital Transformation",
+      "description": "Learn about FORU, our mission to help businesses build smarter software, automate operations, and grow digitally.",
+      "indexable": true
+    },
+    "contact-us/index.html": {
+      "title": "Contact Us & Free Consultation | FORU",
+      "description": "Get a free consultation with FORU for custom software development, website development, AI automation, and digital growth solutions.",
+      "indexable": true
+    },
+    "industries/index.html": {
+      "title": "Industry-Specific Software & Automation Solutions | FORU",
+      "description": "Software, automation, and digital solutions for Retail, Education, Healthcare, Manufacturing, Logistics, Startups, and SMBs.",
+      "indexable": true
+    },
+    "our-work/index.html": {
+      "title": "Our Work & Demonstration Concepts | FORU",
+      "description": "Explore illustrative FORU interfaces and workflows for inventory, business software and automation. These concepts demonstrate service capabilities, not client results.",
+      "indexable": true
+    },
+    "privacypolicy/index.html": {
+      "title": "Privacy Policy | FORU",
+      "description": "How FORU handles website information, business inquiries, service providers and privacy requests, including applicable individual rights.",
+      "indexable": false
+    },
+    "tnc/index.html": {
+      "title": "Terms & Conditions | FORU",
+      "description": "Conditions for using the FORU website and agreeing software development, AI automation and technology services, subject to project agreements.",
+      "indexable": false
+    },
+    "services/website-development/index.html": {
+      "title": "Website Development Services | FORU",
+      "description": "Business websites, corporate portals, e-commerce storefronts, landing pages, and Progressive Web Apps by FORU.",
+      "indexable": true
+    },
+    "services/custom-software-development/index.html": {
+      "title": "Custom Software Development Services | FORU",
+      "description": "Build ERP, CRM, inventory and billing software around your business workflows with FORU. Discuss requirements, integrations, delivery and ongoing support.",
+      "indexable": true
+    },
+    "services/ai-and-automation/index.html": {
+      "title": "AI & Business Automation Services | FORU",
+      "description": "AI-powered applications, AI agents, chatbots, and business process automation by FORU.",
+      "indexable": true
+    },
+    "services/sales-and-marketing/index.html": {
+      "title": "Sales & Digital Marketing Services | FORU",
+      "description": "SEO, lead generation, sales funnels, marketing automation, and CRM-connected growth analytics by FORU.",
+      "indexable": true
+    },
+    "services/mobile-app-development/index.html": {
+      "title": "Mobile App Development Services | FORU",
+      "description": "Android, iOS, and cross-platform business mobile applications built by FORU.",
+      "indexable": true
+    },
+    "services/saas-development/index.html": {
+      "title": "SaaS Development Services | FORU",
+      "description": "Plan and build your SaaS product with FORU: MVP discovery, tenant-aware architecture, onboarding, subscription integrations and cloud deployment.",
+      "indexable": true
+    },
+    "services/cloud-solutions/index.html": {
+      "title": "Cloud & API Solutions Services | FORU",
+      "description": "Cloud deployment, API development, system integration, and software maintenance by FORU.",
+      "indexable": true
+    },
+    "services/ui-ux-design/index.html": {
+      "title": "UI/UX & Graphic Design Services | FORU",
+      "description": "Website design, application design, dashboard design, brand identity, and interactive prototypes by FORU.",
+      "indexable": true
+    }
+  },
+  "dynamic_assets": [
+    "assets/foru/images/hero-builder.webp",
+    "assets/foru/images/hero-innovator.webp"
+  ],
+  "legacy_prefixes": [
+    "/foru.services/build/foru/",
+    "/build/foru/"
+  ],
+  "turnstile_site_key": null
+}
