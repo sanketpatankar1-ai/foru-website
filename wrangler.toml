@@ -13,6 +13,7 @@ not_found_handling = "404-page"
 run_worker_first = true
 
 [vars]
+INQUIRY_FROM = "foru@foru.services"
 SITE_ORIGIN = "https://foru.services"
 DEPLOYMENT_ENV = "production"
 # Bind existing production INQUIRY_GUARD KV and encrypted secrets in the account.

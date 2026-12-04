@@ -1,7 +1,7 @@
 {
   "name": "FORU",
   "production_origin": "https://foru.services",
-  "inquiry_endpoint": null,
+  "inquiry_endpoint": "/api/inquiry",
   "pages": {
     "index.html": {
       "title": "FORU | Software Development & AI Automation Services",
@@ -97,5 +97,5 @@
     "/foru.services/build/foru/",
     "/build/foru/"
   ],
-  "turnstile_site_key": null
+  "turnstile_site_key": "0x4AAAAAAGgN9YwFY1aoF4T0"
 }

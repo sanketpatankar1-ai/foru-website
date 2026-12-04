@@ -58,10 +58,9 @@ def build(production=False, site_url=None, output=None):
             enhance_content(doc, page, settings)
             update_head(doc, page, settings, production, origin)
             clean_links(doc, page, config['pages'])
-            if page == 'contact-us/index.html' and settings.get('inquiry_endpoint'):
-                doc.select_one('#foru-inquiry-form')['data-endpoint'] = settings['inquiry_endpoint']
-            if page == 'contact-us/index.html' and settings.get('turnstile_site_key'):
+            if page == 'contact-us/index.html' and settings.get('inquiry_endpoint') and settings.get('turnstile_site_key'):
                 form = doc.select_one('#foru-inquiry-form')
+                form['data-endpoint'] = settings['inquiry_endpoint']
                 widget = doc.new_tag('div', attrs={'class':'cf-turnstile','data-sitekey':settings['turnstile_site_key'],'data-action':'inquiry'})
                 form.select_one('button[type="submit"]').insert_before(widget)
                 sdk = doc.new_tag('script', attrs={'src':'https://challenges.cloudflare.com/turnstile/v0/api.js','async':'' ,'defer':''})

@@ -43,7 +43,7 @@ test('configured adapter accepts only verified mocked provider response',async()
  globalThis.fetch=async url=>{calls++;return Response.json(url.includes('siteverify')?{success:true,hostname:'foru.services',action:'inquiry'}:{id:'mock-only'})};
  try {
    const request=new Request('https://foru.services/api/inquiry',{method:'POST',headers:{Origin:'https://foru.services','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1','Idempotency-Key':'12345678-1234-1234-1234-123456789abc'},body:JSON.stringify({fullName:'Local Test',email:'local@example.test',service:'Website Development',description:'Synthetic local mock only. No email sent.',turnstileToken:'local-mock'})});
-   const r=await worker.fetch(request,configured);assert.equal(r.status,202);assert.equal((await r.json()).accepted,true);assert.equal(calls,2);assert.equal(r.headers.get('Cache-Control'),'no-store');
+   const r=await worker.fetch(request,configured);assert.equal(r.status,202);assert.equal((await r.json()).accepted,true);assert.equal(calls,3);assert.equal(r.headers.get('Cache-Control'),'no-store');
  } finally {globalThis.fetch=saved;}
 });
 

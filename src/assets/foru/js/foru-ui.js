@@ -187,7 +187,7 @@
 
       if (requestPayload !== payloadHash) { requestPayload = payloadHash; requestKey = crypto.randomUUID(); }
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 20000);
+      const timeout = setTimeout(() => controller.abort(), 30000);
       try {
         if (!endpoint) {
           // Documented integration point: no fake success message is shown when backend is unconfigured.
@@ -208,7 +208,7 @@
             throw new Error(messages[res.status] || "Unexpected inquiry response. No acceptance was confirmed.");
           }
           lastPayloadHash = payloadHash;
-          showStatus("info", "Your inquiry was accepted for processing. This does not confirm email delivery.");
+          showStatus("info", `Thank you for contacting FORU. Check your email for your welcome note. Your reference is ${result.reference}.`);
           form.reset();
           emitAnalyticsEvent("foru_inquiry_accepted");
         }

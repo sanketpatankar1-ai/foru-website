@@ -10,6 +10,7 @@ node_modules/
 .wrangler/
 
 # Local secrets
+.vare
 .env
 .env.*
 !.env.example

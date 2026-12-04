@@ -37,7 +37,7 @@ Generated build/foru and dist/foru were rebuilt. They remain local, ignored outp
 | Hosting implementation | wrangler.toml; workers/index.mjs | Cloudflare Workers + static assets candidate; account state not verified |
 | Services | Service pages and inquiry service allowlist | Web, custom software, mobile, SaaS development, AI automation, cloud/API, UI/UX and sales/marketing |
 | Consultation data | contact-us form; foru-ui.js; inquiry.js | Name, email, optional phone/company/budget, service and project description |
-| Active inquiry configuration | site.config.json | inquiry_endpoint=null; turnstile_site_key=null; local configured form cannot send |
+| Active inquiry configuration | site.config.json | Route configured as `/api/inquiry`. The form requires a public Turnstile site key before the build enables submissions. |
 | Turnstile and Resend | functions/api/inquiry.js | Conditional code only; live credentials, recipient and activation unverified |
 | KV | functions/api/inquiry.js | Conditional salted-IP rate counters: TTL 120 seconds; accepted-request references: TTL 86,400 seconds; no form body stored there |
 | Hashes | inquiry.js | Linkable hashes may be personal data; not described as anonymous |
