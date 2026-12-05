@@ -90,6 +90,7 @@
     }
   },
   "dynamic_assets": [
+    "assets/foru/images/foru-welcome-reveal.gif",
     "assets/foru/images/hero-builder.webp",
     "assets/foru/images/hero-innovator.webp"
   ],

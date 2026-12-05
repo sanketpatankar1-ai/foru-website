@@ -32,5 +32,10 @@ test('welcome goes to the visitor after staff notification and can retry safely'
   assert.equal(mail[0].key, mail[2].key);
   assert.equal(mail[1].key, mail[3].key);
   assert.notEqual(mail[0].key, mail[1].key);
-  assert.ok(mail[1].text.includes((await response.json()).reference));
+  const {reference} = await response.json();
+  assert.ok(mail[1].text.includes(reference));
+  assert.ok(mail[1].html.includes(reference));
+  assert.ok(mail[1].html.includes(payload.service));
+  assert.ok(mail[1].html.includes('https://foru.services/assets/foru/images/foru-welcome-reveal.gif'));
+  assert.equal(mail[1].html, mail[3].html);
 });

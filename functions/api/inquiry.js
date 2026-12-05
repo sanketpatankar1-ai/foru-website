@@ -1,3 +1,5 @@
+import { welcomeHtml } from '../../emails/welcome.mjs';
+
 /* Cloudflare Pages Function. Fail closed unless all bindings/secrets are configured. */
 const limits = {
   fullName: 120,
@@ -202,6 +204,7 @@ export async function handleInquiry(request, env, transport = fetch) {
         to: [data.email],
         reply_to: env.INQUIRY_TO,
         subject: 'Welcome to FORU — we received your consultation request',
+        html: welcomeHtml({ fullName: data.fullName, service: data.service, reference }),
         text: `Welcome to FORU!\n\nThank you for reaching out about ${data.service}. Our team has received your consultation request and will review it.\n\nYour reference is ${reference}. If you’d like to add anything, just reply to this email.\n\nThe FORU team`
       })
     });
