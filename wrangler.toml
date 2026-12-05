@@ -1,4 +1,3 @@
-# Local deployment candidate for existing Worker. No routes/DNS/binding IDs are invented.
 name = "website"
 main = "workers/index.mjs"
 compatibility_date = "2026-11-29"
@@ -14,10 +13,16 @@ run_worker_first = true
 
 [vars]
 INQUIRY_FROM = "foru@foru.services"
+INQUIRY_TO = "foru@foru.services"
 SITE_ORIGIN = "https://foru.services"
 DEPLOYMENT_ENV = "production"
-# Bind existing production INQUIRY_GUARD KV and encrypted secrets in the account.
-# Before deployment compare all existing remote bindings/settings; do not overwrite them.
+
+[secrets]
+required = ["GUARD_SALT", "RESEND_API_KEY", "TURNSTILE_SECRET"]
+
+[[kv_namespaces]]
+binding = "INQUIRY_GUARD"
+id = "82e13142d8234211aca042a7ae39e408"
 
 [env.preview]
 name = "website-preview"
@@ -34,3 +39,6 @@ run_worker_first = true
 [env.preview.vars]
 DEPLOYMENT_ENV = "preview"
 # Inquiry intentionally disabled; no production mail/secret/KV bindings in preview.
+
+[env.preview.secrets]
+required = []
