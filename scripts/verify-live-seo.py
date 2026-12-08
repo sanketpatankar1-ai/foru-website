@@ -57,7 +57,7 @@ def main():
             if path=='/robots.txt' and ('Sitemap: '+ORIGIN+'/sitemap.xml' not in body or 'Disallow: /\n' in body):issues.append('incorrect robots')
             if path=='/sitemap.xml':
                 try:
-                    urls=[n.text for n in ET.fromstring(body).iter() if n.tag.endswith('}loc')]
+                    urls=[n.text for n in ET.fromstring(body).findall('{*}url/{*}loc')]
                     wanted={ORIGIN+route(p) for p,m in settings['pages'].items() if m['indexable']}
                     if len(urls)!=len(set(urls)) or set(urls)!=wanted:issues.append('incorrect sitemap inventory')
                 except ET.ParseError:issues.append('invalid sitemap XML')

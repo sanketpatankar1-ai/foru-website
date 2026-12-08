@@ -1,5 +1,9 @@
 """Regression gate must reject broken release output, without network access."""
 import importlib.util
+import json
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+from bs4 import BeautifulSoup
 from pathlib import Path
 import shutil
 import sys
@@ -41,6 +45,36 @@ class SEOGateChecks(unittest.TestCase):
 
     def test_valid_release(self):
         self.assertEqual(gate.audit(self.site)['errors'],[])
+
+    def test_brand_images_match_files_and_founder_profiles(self):
+        origin = 'https://foru.services'
+        ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9',
+              'img': 'http://www.google.com/schemas/sitemap-image/1.1'}
+        sitemap = ET.parse(self.site / 'sitemap.xml')
+        images = {page.findtext('sm:loc', namespaces=ns):
+                  {item.text for item in page.findall('img:image/img:loc', ns)}
+                  for page in sitemap.findall('sm:url', ns)}
+        for urls in images.values():
+            for url in urls:
+                self.assertTrue(url.startswith(origin + '/assets/foru/images/'))
+                self.assertTrue((self.site / urlsplit(url).path.lstrip('/')).is_file())
+        about = BeautifulSoup((self.site / 'about-us/index.html').read_text(), 'html.parser')
+        graph = json.loads(about.select_one('script[type="application/ld+json"]').string)['@graph']
+        by_id = {node['@id']: node for node in graph}
+        org = by_id[origin + '/#organization']
+        logo = by_id[org['logo']['@id']]
+        self.assertEqual(logo['@type'], 'ImageObject')
+        self.assertEqual(logo['contentUrl'], about.select_one('[property="og:image"]')['content'])
+        self.assertIn(logo['contentUrl'], images[origin + '/'])
+        for founder in org['founder']:
+            person = by_id[founder['@id']]
+            portrait = by_id[person['image']['@id']]
+            self.assertIn(portrait['contentUrl'], images[origin + '/about-us/'])
+            self.assertIn(person['name'], portrait['caption'])
+        for page in json.loads((ROOT / 'site.config.json').read_text())['pages']:
+            doc = BeautifulSoup((self.site / page).read_text(), 'html.parser')
+            self.assertEqual(len(doc.select('link[rel~=apple-touch-icon]')), 1)
+            self.assertEqual(len(doc.select('link[rel~=icon][sizes="48x48"]')), 1)
 
     def test_rejects_wrong_domain_and_noindex(self):
         self.mutate_home('href="https://foru.services/" rel="canonical"','href="https://foru.service/" rel="canonical"')

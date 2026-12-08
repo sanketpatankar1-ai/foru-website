@@ -53,14 +53,14 @@ class ContentMetadataChecks(unittest.TestCase):
         self.assertTrue(doc.select('#faqs .faq_item .faq_answer'))
         self.assertNotIn('FAQPage', {node['@type'] for node in graph})
 
-    def test_breadcrumbs_related_links_and_team_bio_are_in_initial_html(self):
+    def test_breadcrumbs_related_links_are_in_initial_html(self):
         page = 'services/website-development/index.html'
         doc = self.document(page)
         crumbs = doc.select('nav[aria-label="Breadcrumb"] li')
         self.assertEqual(crumbs[-1].get_text(' ', strip=True), doc.h1.get_text(' ', strip=True))
         self.assertEqual(crumbs[-1]['aria-current'], 'page')
         self.assertEqual(len(doc.select('nav[aria-label="Related services"] a[href]')), 2)
-        self.assertIn('Sanket Patankar', doc.select_one('.foru-team-bio').get_text())
+        self.assertIsNone(doc.select_one('footer .foru-team-bio'))
         graph = json.loads(doc.select_one('script[type="application/ld+json"]').string)['@graph']
         webpage = next(node for node in graph if node['@type'] == 'WebPage')
         self.assertEqual(webpage['author']['@id'], 'https://foru.services/#organization')

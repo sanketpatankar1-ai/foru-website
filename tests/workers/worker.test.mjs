@@ -24,7 +24,10 @@ test('preview is noindex even with production assets; robots disallows and sitem
  const preview={...env,DEPLOYMENT_ENV:'preview'};
  assert.match((await worker.fetch(req('/'),preview)).headers.get('X-Robots-Tag'),/noindex/);
  assert.match(await (await worker.fetch(req('/robots.txt'),preview)).text(),/Disallow: \//);
- assert.equal((await worker.fetch(req('/sitemap.xml'),preview)).status,404);
+ for (const path of ['/sitemap.xml', '/llms.txt', '/llms-full.txt']) {
+   assert.equal((await worker.fetch(req(path),preview)).status,404);
+   assert.equal((await worker.fetch(req(path),env)).status,200);
+ }
  assert.equal((await worker.fetch(req('/api/inquiry'),preview)).status,503);
 });
 test('missing environment classification fails closed as preview',async()=>{assert.match((await worker.fetch(req('/'),{ASSETS:env.ASSETS})).headers.get('X-Robots-Tag'),/noindex/)});

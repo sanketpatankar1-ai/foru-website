@@ -70,7 +70,7 @@ export default {
     }
     if (url.pathname.startsWith('/api/')) return missing(preview);
     if (preview && path === '/robots.txt') return protect(new Response('User-agent: *\nDisallow: /\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}}),true);
-    if (preview && path === '/sitemap.xml') return missing(true);
+    if (preview && ['/sitemap.xml', '/llms.txt', '/llms-full.txt'].includes(path)) return missing(true);
     if (!['GET','HEAD'].includes(request.method)) return protect(new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}}),preview,true);
     if (path.split('/').some(part=>part.startsWith('.')) || /^\/(?:docs|src|scripts|tests|workers|functions|build|dist)(?:\/|$)/i.test(path)
         || /^\/(?:_headers|_redirects|build-manifest\.json|site\.config\.json|publication\.json|wrangler(?:\..*)?)$/i.test(path)

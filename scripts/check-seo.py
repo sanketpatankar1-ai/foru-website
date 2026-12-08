@@ -114,6 +114,21 @@ def audit(root):
         require(actual_dates == expected_dates, 'Sitemap dates differ from content update records')
         require(len(urls) == len(set(urls)) and set(urls) == expected, 'Sitemap differs from canonical indexable inventory')
     except (OSError, ET.ParseError) as e: errors.append(f'Sitemap: {e}')
+    try:
+        directory = (root / 'llms.txt').read_text()
+        guide = (root / 'llms-full.txt').read_text()
+        require(ORIGIN + '/llms-full.txt' in directory, 'Missing link to full service answers')
+        for page, doc in documents.items():
+            url = ORIGIN + route(page)
+            if not settings['pages'][page]['indexable']:
+                require(url not in directory and url not in guide, f'{page}: excluded URL in discovery text')
+            elif page.startswith('services/'):
+                require(url in directory and url in guide, f'{page}: missing discovery link')
+                for detail in doc.select('.foru-service-faq > details'):
+                    answer = detail.div.get_text(' ', strip=True)
+                    require(answer in guide, f'{page}: discovery answer differs from visible answer')
+    except OSError as e:
+        errors.append(f'Discovery text: {e}')
     robots = (root/'robots.txt').read_text() if (root/'robots.txt').exists() else ''
     require('Sitemap: '+ORIGIN+'/sitemap.xml' in robots and 'Allow: /' in robots and not re.search(r'Disallow:\s*/\s*$',robots,re.M), 'Incorrect production robots.txt')
     headers = (root/'_headers').read_text() if (root/'_headers').exists() else ''

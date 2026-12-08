@@ -44,49 +44,49 @@
       "title": "Website Development Services | FORU",
       "description": "Business websites, corporate portals, e-commerce storefronts, landing pages, and Progressive Web Apps by FORU.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/custom-software-development/index.html": {
       "title": "Custom Software Development Services | FORU",
       "description": "Build ERP, CRM, inventory and billing software around your business workflows with FORU. Discuss requirements, integrations, delivery and ongoing support.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/ai-and-automation/index.html": {
       "title": "AI & Business Automation Services | FORU",
       "description": "AI-powered applications, AI agents, chatbots, and business process automation by FORU.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/sales-and-marketing/index.html": {
       "title": "Sales & Digital Marketing Services | FORU",
       "description": "SEO, lead generation, sales funnels, marketing automation, and CRM-connected growth analytics by FORU.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/mobile-app-development/index.html": {
       "title": "Mobile App Development Services | FORU",
       "description": "Android, iOS, and cross-platform business mobile applications built by FORU.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/saas-development/index.html": {
       "title": "SaaS Development Services | FORU",
       "description": "Plan and build your SaaS product with FORU: MVP discovery, tenant-aware architecture, onboarding, subscription integrations and cloud deployment.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/cloud-solutions/index.html": {
       "title": "Cloud & API Solutions Services | FORU",
       "description": "Cloud deployment, API development, system integration, and software maintenance by FORU.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     },
     "services/ui-ux-design/index.html": {
       "title": "UI/UX & Graphic Design Services | FORU",
       "description": "Website design, application design, dashboard design, brand identity, and interactive prototypes by FORU.",
       "indexable": true,
-      "content_updated": "2026-12-02"
+      "content_updated": "2026-12-08"
     }
   },
   "dynamic_assets": [
